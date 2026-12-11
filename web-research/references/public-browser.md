@@ -1,6 +1,6 @@
 # Public Browser Search and Reading
 
-Use this reference when `web-research` needs a real browser for public search, rendered public pages, or public downloads. Follow the shared [external-call budget](../../research-browser/SKILL.md#shared-external-call-budget) and, when retaining artifacts, the [storage contract](../../research-browser/SKILL.md#work-directory-contract). Retain active task state, evidence, and user authorization.
+Use this reference when `web-research` needs a real browser for public search, rendered public pages, or public downloads. Follow the shared [external-call budget](../../research-browser/SKILL.md#共享外部调用预算) and, when retaining artifacts, the [storage contract](../../research-browser/SKILL.md#工作目录约定). Retain active task state, evidence, and user authorization.
 
 ## Scope and method selection
 

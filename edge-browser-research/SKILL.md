@@ -1,51 +1,51 @@
 ---
 name: edge-browser-research
-description: Operate an authorized local Microsoft Edge research session for website authentication, academic-database paper search, task-window restoration, and verified paper downloads.
+description: 操作经授权的本地 Microsoft Edge 研究会话，用于网站登录认证、学术数据库论文检索、任务窗口恢复以及可核验的论文下载。
 ---
 
-# Edge Browser Research
+# Edge 浏览器研究（Edge Browser Research）
 
-Use the user's authorized local browser session for the requested sites. Establish connection, institutional access, download completion, and document readability as separate observations.
+使用用户授权的本地浏览器会话访问所请求的站点。将“建立连接”“机构访问权限”“下载完成”和“文档可读性”作为彼此独立的观察结果分别确认。
 
-## Contract and inputs
+## 契约与输入
 
-Accept the authorized sites/entry points, requested access test/search/download, and any existing task/session record. Return observed access, candidates, inspected page evidence, or verified files according to that operation. Existing task records are optional for a new request; file format verification and content readability remain separate observations.
+接受已授权的站点/入口、所请求的访问测试/检索/下载操作，以及任何既有的任务或会话记录。根据对应操作返回观察到的访问状态、候选列表、已检查页面证据或已核验文件。新请求不要求已有任务记录；文件格式校验与内容可读性仍属于独立观察项。
 
-This workflow requires available Microsoft Edge and authorized browser control. Inspect only task-relevant pages, preserve unrelated windows, and retain the dedicated authenticated profile. A reachable endpoint alone is not authorization. Existing authorization carries forward; ask only for genuinely missing access or permissions.
+本工作流要求本地具备可用的 Microsoft Edge 与经授权的浏览器控制权限。只检查与当前任务相关的页面，保留无关窗口，并保留专用的认证配置文件（profile）。端口可达本身不等于授权。既有授权自动延续；仅在确实缺少访问权或权限时才向用户请求。
 
-## Choose the access path
+## 选择访问路径
 
-- Reuse existing task state and resolve retained records/downloads under the shared [storage contract](../research-browser/SKILL.md#work-directory-contract). External navigation and retrieval follow the [shared budget](../research-browser/SKILL.md#shared-external-call-budget). Read only applicable policy sections and continue the same task on a follow-up.
-- Inspect available browser tools and local runtimes. Reuse a usable browser tool or an existing Edge CDP endpoint before recommending MCP installation or new dependencies.
-- This workflow does not authorize unrelated tabs, account changes, proxy changes, credential export, or third-party uploads. The user enters passwords, MFA, and CAPTCHA directly in the browser. Continue after authentication is verified; do not request the same authorization again.
-- A remote reader does not inherit local browser cookies, campus network access, or v2rayN routing. Successful access in Edge does not establish that command-line HTTP traffic takes the same route.
+- 复用已有任务状态，并依据共享的[存储约定](../research-browser/SKILL.md#工作目录约定)解析保留记录与下载位置。外部页面导航与检索遵循[共享预算](../research-browser/SKILL.md#共享外部调用预算)。只阅读适用的政策章节，并在后续轮次中延续同一任务。
+- 检查当前可用的浏览器工具与本地运行时。优先复用可用的浏览器工具或已有的 Edge CDP 端点，再考虑建议安装 MCP 或新依赖。
+- 本工作流不授权访问无关标签页、修改账号设置、更改代理配置、导出凭据或向第三方上传资料。密码、多因素认证（MFA）和验证码（CAPTCHA）均由用户在浏览器中亲自完成。认证核验通过后继续执行，不要重复索取相同授权。
+- 远程网页读取服务不会继承本地浏览器 Cookie、校园网权限或 v2rayN 路由。在 Edge 中可成功访问，不代表命令行 HTTP 请求走的是同一网络路径。
 
-## Separate the profile from task sessions
+## 区分浏览器配置文件与任务会话
 
-The global profile below retains browser preferences and login state across projects. Task pages, search progress, and restoration instructions belong to `.agents-work/<task-id>/browser/session.json`, registered in that task's `index.md`. Never copy browser profiles, cookies, passwords, or Chromium `Sessions/` files into the task directory. Separate windows share authentication and storage; they do not isolate accounts.
+下述全局配置文件用于跨项目保存浏览器偏好与登录状态。任务页面、检索进度和恢复指引则属于 `.agents-work/<task-id>/browser/session.json`，并登记在该任务的 `index.md` 中。绝不得将浏览器配置文件、Cookie、密码或 Chromium `Sessions/` 文件复制到任务目录中。同一配置文件下的不同窗口共享认证与存储，并不隔离账号。
 
-Before creating, resuming, checkpointing, or closing task windows, read [task browser sessions](references/task-sessions.md). A new task gets a fresh blank window in the shared research profile. Continuing a task restores only that task's safe recorded pages, after checking for its already-open window. Do not infer the active task from whichever tabs happen to be open or from the last browser session.
+在创建、恢复、保存检查点或关闭任务窗口前，先阅读[任务浏览器会话参考](references/task-sessions.md)。新任务在共享研究配置文件中打开一个新的空白窗口。继续既有任务时，先检查其是否已有打开的窗口，仅恢复该任务记录的安全页面。不要根据当前碰巧打开的标签页或上一次浏览器会话来推断活动任务。
 
-## Connect to Edge
+## 连接 Edge
 
-Connect only to a loopback debugging endpoint and inspect only task-relevant tabs. Prefer a dedicated research profile; debugging gives control of the connected browser. If the user already enabled debugging, inspect the endpoint and relevant page first. Do not restart Edge or replace its profile unnecessarily.
+仅连接本机回环调试端点，且仅检查与任务相关的标签页。优先使用专用研究配置文件；启用调试即意味着拥有所连接浏览器的控制权。若用户已开启调试，先检查端点与相关页面，不要无故重启 Edge 或替换其配置文件。
 
-Use a persistent dedicated research profile, independent of the current project or working directory:
+使用独立于当前项目和工作目录的持久化专用研究配置文件：
 
-- Windows: `%LOCALAPPDATA%\CodexBrowser\EdgeResearch`. Resolve `LocalApplicationData` from the operating system; do not hard-code a username.
-- Linux: `${XDG_CONFIG_HOME:-$HOME/.config}/codex-browser/edge-research`. Honor `XDG_CONFIG_HOME` only when it is an absolute path; otherwise use `$HOME/.config`. Resolve paths on the machine running the browser, including when the agent runs in WSL or a container. A Windows Edge instance uses the Windows profile path, not a Linux path.
+- Windows：`%LOCALAPPDATA%\CodexBrowser\EdgeResearch`。从操作系统解析 `LocalApplicationData`，不要硬编码用户名。
+- Linux：`${XDG_CONFIG_HOME:-$HOME/.config}/codex-browser/edge-research`。仅当 `XDG_CONFIG_HOME` 为绝对路径时才采用，否则使用 `$HOME/.config`。在运行浏览器的那台主机上解析路径，包括 Agent 运行在 WSL 或容器内的情况：Windows 下的 Edge 实例必须使用 Windows 配置文件路径，而非 Linux 路径。
 
-Resolve the profile for the browser's OS user, not a different sandbox/container account. If the browser host/user cannot be established, diagnose that mismatch instead of creating another profile under the agent's home or workspace.
+按浏览器所属操作系统用户解析配置文件，而非沙箱或容器内的其他账户。如果无法确定浏览器所在主机或用户，应先诊断该不匹配问题，不要在 Agent 的主目录或工作区中另建配置文件。
 
-Reuse the selected directory when it exists and create it only when absent. Never use a project-local `.agents-edge-session`, a temporary directory, or the user's ordinary Edge profile for a new research session. These paths are local to each OS/user; do not share one live profile between Windows and Linux or assume credentials can be transferred between them.
+选定目录存在时直接复用，仅在缺失时创建。切勿为新的研究会话使用项目本地的 `.agents-edge-session`、临时目录或用户的日常 Edge 配置文件。这些路径与具体操作系统和用户绑定，不要在 Windows 和 Linux 间共享同一活动配置文件，也不要假定凭据可在两者间迁移。
 
-First check the existing loopback CDP endpoint (normally `http://127.0.0.1:9222/json/version`). If it is usable and authorized for the task, connect to it without restarting Edge or migrating its active profile, then select or create the current task's window using the session rules above. Reusing a browser process does not assign its existing pages to the current task. If the fixed profile is already in use but no usable endpoint is available, diagnose that instance; do not launch competing instances with the same profile or remove profile locks. Do not forcibly migrate an existing legacy profile.
+首先检查现有的回环 CDP 端点（通常为 `http://127.0.0.1:9222/json/version`）。如果它可用且已针对当前任务授权，则直接连接而无需重启 Edge 或迁移其活动配置文件，随后按上述会话规则选择或创建当前任务的窗口。复用浏览器进程并不意味着将其既有页面归属给当前任务。如果固定配置文件已被占用但没有可用调试端点，应诊断该实例；不要使用同一配置文件启动竞争实例，也不要删除配置文件锁。不要强行迁移既有的旧配置文件。
 
-Before controlling an existing endpoint, verify its browser instance and profile using known authorized launch information or scoped local process metadata. A reachable port or a successful `/json/version` response alone does not prove it uses the expected profile. If an explicitly authorized legacy instance is reused, report that exception rather than claiming the fixed profile was selected. Do not attach to an unknown instance or stop the process occupying the port; diagnose the mismatch and preserve the authorized instance.
+在控制现有端点前，应通过已知的授权启动信息或限定范围的本地进程元数据，核实其对应的浏览器实例与配置文件。仅凭端口可达或 `/json/version` 返回成功，不足以证明它正在使用预期配置文件。若复用了经明确授权的旧实例，应如实报告该例外，不得宣称使用了固定研究配置文件。不要附加到未知实例，也不要终止占用端口的进程；应诊断不匹配之处并保留授权实例。
 
-If debugging is unavailable, explain that an ordinary running Edge window cannot automatically be controlled just because the user can browse the site. Within the user's authorization, launch a dedicated research window, or provide the appropriate command below when manual launch is needed. Check the endpoint first as above; the executable path must exist.
+如果调试端点不可用，向用户说明“能手动浏览的普通 Edge 窗口无法自动受控”。在用户授权范围内启动专用研究窗口，或在需要手动启动时提供下列对应命令。仍需按前述要求先检查端点，并确认可执行文件路径存在。
 
-Windows (PowerShell):
+Windows（PowerShell）：
 
 ```powershell
 $edgePath = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
@@ -69,7 +69,7 @@ if (-not (Test-Path -LiteralPath $edgeProfilePath -PathType Container)) {
 & $edgePath --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 --user-data-dir="$edgeProfilePath" --new-window 'about:blank'
 ```
 
-Linux (Bash, in the user's graphical desktop session):
+Linux（Bash，在用户的图形桌面会话中运行）：
 
 ```bash
 (
@@ -102,45 +102,45 @@ Linux (Bash, in the user's graphical desktop session):
 )
 ```
 
-On Linux, use an available graphical session for manual authentication. If none is available, report that limitation or connect to an already authorized reachable loopback session; do not silently switch to headless mode or add `--no-sandbox`.
+在 Linux 上，手动认证需使用可用的图形会话。若无图形会话，应报告该限制或连接到已授权且可达的回环会话；不得静默切为无头模式（headless），也不得添加 `--no-sandbox`。
 
-Do not pass `--restore-last-session`. For the dedicated research profile, check Edge's own startup setting when establishing this workflow; configure it through the normal settings interface to open a new tab rather than resume the previous session. Do not change the ordinary Edge profile or edit live preference/session databases. Explicit `about:blank` and `--new-window` arguments alone do not prove that startup settings, policy, or crash recovery cannot reopen old pages. Verify the actual windows after launch; follow the task-session reference if old pages reappear.
+不要传入 `--restore-last-session`。建立本工作流时，请检查专用研究配置文件在 Edge 自身的启动设置；通过正常设置界面将其配置为打开新标签页，而非恢复上次会话。不要更改日常 Edge 配置文件，也不要直接编辑活动中的偏好或会话数据库。仅传入 `about:blank` 和 `--new-window` 并不能证明启动设置、策略或崩溃恢复不会重新打开旧页面。启动后应核实实际窗口；如旧页面重新出现，按任务会话参考处理。
 
-The dedicated profile does not inherit the user's ordinary Edge login state. Reusing it preserves saved browser state, but sites can expire authentication; verify access and let the user complete login, MFA, or CAPTCHA when required. Keep profiles outside research artifacts; never copy their cookies or credentials into `.agents-work/`. Have the user open the library/database entry point and complete authentication in this window when needed. Retain the profile across tasks and browser restarts; do not delete or reset it as task cleanup.
+专用配置文件不会继承用户日常 Edge 的登录状态。复用该配置文件可保留已保存的浏览器状态，但网站登录仍可能过期；需要时应核验访问状态，并由用户完成登录、MFA 或验证码。将配置文件保留在研究工件之外，绝不把其中的 Cookie 或凭据复制到 `.agents-work/`。需要时请用户在研究窗口中打开图书馆/数据库入口并完成认证。跨任务和浏览器重启均保留该配置文件，不要将其当作任务清理内容删除或重置。
 
-The user may verify that `http://127.0.0.1:9222/json/version` opens. The agent should verify the endpoint independently; a user's confirmation alone is not proof that the current tool can connect. Do not ask the user to paste the debugger's WebSocket URL or authentication data into chat.
+用户可自行确认 `http://127.0.0.1:9222/json/version` 能打开，但 Agent 必须独立验证端点连通性；仅凭用户确认不足以证明当前工具能够连接。不要要求用户在对话中粘贴调试器的 WebSocket URL 或认证数据。
 
-## Inspect and research
+## 页面检查与检索
 
-Use the browser tools exposed by the host or available local CDP capabilities; this skill has no bundled browser helper. Inspect the actual tool/protocol schema and use current target IDs from the live session.
+使用宿主暴露的浏览器工具或可用的本地 CDP 能力；本技能不自带封装好的浏览器辅助脚本。检查实际工具或协议 schema，并使用实时会话中的当前 target ID。
 
-- Use a native browser tool for navigation, form filling, search submission, and rendered controls when available. Otherwise use local CDP `Target.createTarget`, `Page.navigate`, and `Runtime.evaluate` within the user's authorized task. For approved clicks that open a tab or download, set `userGesture: true`. Wait for the resulting state rather than assuming `.click()` succeeded.
-- Do not invent helper subcommands or assume a general search/form API exists. Use an available CDP/browser capability or state the missing capability precisely.
-- Navigate through the actual library entry point, preserving the resulting session and proxy host. Do not substitute an unproxied publisher address when the authorized page uses a library proxy.
-- Before using extracted text, check visibility. A CAPTCHA transcript can remain in an off-screen DOM after verification; `innerText` or a nonzero element rectangle alone does not prove the challenge is active. Check its displayed position and the actual blocking page state.
-- Distinguish institutional access from personal-account login. Labels such as an institution name or “Access provided by” support session recognition, but actual article/download access still requires testing. A download can complete even if an auxiliary tab subsequently displays a login page; check completed files before reporting failure.
-- Avoid logging signed links, return URLs, or opaque authentication parameters. Use a stable public article ID, DOI, title, or sanitized institution entry as durable provenance.
+- 有原生浏览器工具时，优先用其进行导航、填表、提交检索和交互操作。否则在用户授权任务范围内使用本地 CDP 的 `Target.createTarget`、`Page.navigate` 和 `Runtime.evaluate`。对于会打开新标签页或触发下载的授权点击，设置 `userGesture: true`。应等待并观察实际结果状态，而不要假定 `.click()` 必然成功。
+- 不要编造辅助子命令，也不要假设存在通用的检索或表单 API。使用实际可用的 CDP/浏览器能力，或准确指出缺失能力。
+- 通过实际的图书馆入口导航，并保留由此产生的会话与代理主机。当授权页面走图书馆代理时，不要将其替换为未经代理的出版商直连地址。
+- 在采用抽取文本前先检查元素可见性。验证码（CAPTCHA）文本在验证通过后仍可能残留在屏幕外的 DOM 中；仅凭 `innerText` 或非零元素矩形不能证明拦截仍处于激活状态。需检查其显示位置及页面实际拦截状态。
+- 区分“机构访问权限”与“个人账号登录”。页面上出现机构名称或“Access provided by”等标识有助于识别会话，但实际文章阅读或下载权限仍需实测。即使辅助标签页随后跳转到登录页，下载本身仍可能已完成；报告失败前先检查已保存的文件。
+- 避免记录签名链接、回调 URL（return URL）或不透明认证参数。使用稳定的公开文章 ID、DOI、标题或脱敏后的机构入口作为持久化出处。
 
-## Download and verify
+## 下载与核验
 
-Before triggering a download, create the active task's `downloads/` directory and configure that destination through an available browser tool or a supported CDP download-setting command. Coordinate browser-wide settings with other task windows. Choose the actual clickable control, rather than a containing span, and observe its resulting navigation or download state before retrying.
+触发下载前，先创建当前任务的 `downloads/` 目录，并通过可用的浏览器工具或受支持的 CDP 下载设置命令配置该目标路径。浏览器级设置需与其他任务窗口协调。点击时选择真正可点击的控件而非外层容器 `span`，重试前先观察导航或下载状态变化。
 
-Verify completion through available download events/history and the actual saved file; report a limitation if completion cannot be established. Check that the file is nonempty and matches the expected format rather than a login/error page; record its path, size or hash, and sanitized source in the task index. When CNKI or another database offers multiple full-text formats, prefer PDF; retain CAJ/KDH only when PDF is unavailable. Preserve the actual format, checking PDF or CAJ/KDH signatures as applicable; a renamed extension does not convert a file or prove parser support. Retain the same task ID and shared budget.
+通过可用的下载事件/历史记录与实际落盘文件共同核验下载完成；若无法确认完成状态，应报告该限制。核实文件非空且符合预期格式，而非登录页或错误页；在任务索引中记录文件路径、大小或哈希以及脱敏来源。当知网（CNKI）或其他数据库提供多种全文格式时，优先下载 PDF；仅在无 PDF 时保留 CAJ/KDH。保留真实格式，并按需校验 PDF 或 CAJ/KDH 文件头签名；重命名扩展名既不能转换格式，也不能证明解析器支持。全程沿用同一任务 ID 与共享预算。
 
-Full-text review follows the shared [retained-source rule](../research-browser/SKILL.md#work-directory-contract). For access tests, metadata discovery, and download-only requests, report the corresponding observed result without claiming a full-text review.
+论文全文阅读遵循共享的[保留源文规则](../research-browser/SKILL.md#工作目录约定)。对于访问测试、元数据检索和纯下载请求，按对应观察结果如实报告，不得宣称已完成全文阅读。
 
-- If the publisher opens a PDF preview rather than downloading, inspect the preview's iframe/embed source. Use the normal download control, or a same-session browser retrieval when the user authorized the file. Validate the response before writing; do not send its authenticated URL to a remote reader or silently export browser cookies into a separate HTTP client.
-- Report per-database results separately. One successful article does not prove access to every journal, year, degree thesis, or file format. Download verification does not establish document readability.
+- 若出版商直接打开 PDF 预览而非下载，检查预览页的 `iframe`/`embed` 源地址。使用常规下载控件，或在用户授权该文件的前提下执行同会话浏览器获取。写盘前校验响应内容；不得把认证 URL 发给远程读取服务，也不得静默导出浏览器 Cookie 交给独立 HTTP 客户端。
+- 按数据库分别报告结果。单篇文章下载成功不代表该库下所有期刊、年份、学位论文或文件格式均有权限。下载校验通过也不代表文档可读性已获确认。
 
-## Stop conditions and output
+## 停止条件与输出
 
-- Follow the shared external-call and spending budget. Local DOM checks consume no external attempts; navigation and file retrieval do. Do not blindly repeat a click when a login page, preview, challenge, cancellation, or timeout explains the missing download. If a download is still pending, use an observable completion event or bounded wait instead of starting a duplicate.
-- Authentication failures require a changed/verified session before retrying. Let the user complete challenges; do not automate CAPTCHA solving or bypass subscription restrictions.
-- Return sanitized results appropriate to the task: discovery candidates (title, stable URL/ID, relevance); page evidence (URL, exact passages and anchors, observed access/coverage); or downloads (saved path, source ID/URL, completion, size/hash, format checks). Do not invent HTTP status or extraction results. Return actual results and remaining limitations in the user's language.
-- Checkpoint the current task's safe pages and progress before an authorized close. Close only its verified owned targets/windows and retain the persistent global profile. Do not use browser-wide `Browser.close`, terminate all Edge processes, or close another task's window as routine cleanup; those actions require an explicit user request covering them.
+- 遵守共享的外部调用与费用预算。本地 DOM 检查不消耗外部尝试次数；页面导航与文件获取消耗次数。若登录页、预览、人机验证、取消或超时已解释了下载缺失，不要盲目重复点击。若下载仍在进行中，等待可观察的完成事件或执行有界等待，而非发起重复下载。
+- 认证失败后，必须待会话状态更新并核验后才可重试。由用户完成人机验证；不得自动化破解验证码或绕过订阅限制。
+- 按任务类型返回脱敏结果：发现候选（标题、稳定 URL/ID、相关性）；页面证据（URL、精确原文片段与锚点、观察到的访问与覆盖情况）；下载结果（保存路径、来源 ID/URL、完成状态、大小/哈希、格式检查）。不要编造 HTTP 状态码或抽取结果。用用户语言返回真实结果与剩余限制。
+- 在经授权关闭窗口前，先为当前任务的安全页面与进度保存检查点。仅关闭经核实归属当前任务的 target/窗口，并保留持久化全局配置文件。不要把浏览器级 `Browser.close`、终止所有 Edge 进程或关闭其他任务窗口当作常规清理；此类操作必须有涵盖该范围的明确用户请求。
 
-## Validation
+## 验证
 
-Validate modified automation with relevant checks for the actual browser tool or CDP implementation; live site tests require the task's authorization and budget. A tested article verifies only that session, article, and file format, not every database entitlement or parser.
+针对修改后的自动化逻辑，使用与实际浏览器工具或 CDP 实现相匹配的检查进行验证；线上站点实测需具备对应任务授权与预算。单篇实测文章只验证了该会话、该文章与该格式，不能代表所有数据库权限或解析器能力。
 
-For task-session changes, also use the acceptance checks in the task-session reference. Report profile reuse, task-page restoration, and current site authentication as separate results; restored tabs or an existing Cookie database do not establish a valid login.
+如涉及任务会话变更，同时对照任务会话参考中的验收检查项。将“配置文件复用”“任务页面恢复”和“当前站点认证状态”作为三个独立结果分别报告；标签页恢复或本地存在 Cookie 数据库，并不代表当前登录仍然有效。

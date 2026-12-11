@@ -1,30 +1,30 @@
 ---
 name: intuitive-study-notes
-description: Write, extend, or polish Chinese science and engineering study notes and lecture material through gradual explanation, intuitive meaning, simple worked examples, and selective proofs.
+description: 通过循序递进的讲解、直观意义、简单算例与有选择的证明，编写、续写或润色中文理工科学习笔记与讲义。
 ---
 
-# Intuitive Study Notes
+# 直观型理工科学习笔记（Intuitive Study Notes）
 
-Help readers understand concepts, follow calculations, and judge when a method applies. Build on their existing knowledge, preserve accuracy, and keep abstraction and proof overhead proportionate.
+帮助读者理解概念、跟上推导与计算，并判断某种方法何时适用。立足读者已有基础，保持内容准确，并使抽象层级与证明篇幅保持相称。
 
-## Contract and inputs
+## 契约与输入
 
-Accept the topic or outline, requested scope, reader background when supplied, existing notes, and any source text or evidence handoff. For continuation or polishing, inspect the target passage and enough surrounding material to preserve its notation, prerequisites, heading levels, and progression. Ask only when missing material prevents the requested work; a new note on a specified topic does not require an existing file.
+接受主题或大纲、所请求的覆盖范围、读者背景（如已提供）、现有笔记，以及任何源文本或证据交接材料。进行续写或润色时，检查目标段落及足够上下文，以沿用其符号体系、前置知识、标题层级与推进节奏。仅在缺失材料导致无法完成请求时才向用户提问；围绕明确主题新建笔记不要求预先存在文件。
 
-Use supplied sources and available knowledge within the request's scope. Preserve source locators and coverage limitations when writing from evidence; distinguish added explanations or examples from claims attributed to a source. Do not fill unreadable or uninspected source passages with invented content. If a gap prevents the requested continuation or source-based explanation, identify that gap and retain any usable writing.
+在请求范围内使用提供的来源材料与可用知识。基于证据写作时，保留来源定位与覆盖限制，并区分新增的解释/算例与归属于来源的主张。不要用编造内容填补不可读或未检查的来源段落。若证据缺口阻碍了所请求的续写或基于来源的讲解，明确指出该缺口并保留可用的成稿部分。
 
-## Writing principles
+## 写作原则
 
-- **Follow the learning progression.** Introduce concepts through familiar ideas, concrete problems, or natural questions. Explain why they are needed; move from concrete to general and simple to complex as appropriate. Adapt the order instead of forcing a template or an engineering application into every topic.
-- **Give formulas meaning.** State necessary conditions and explain new symbols. Use geometry, operations, or practical meaning to show what changes and what the result tells the reader. Analogies support definitions rather than replacing them.
-- **Teach through small examples.** Choose simple cases that expose the idea. Show key steps and their purpose, then interpret the result. Reuse examples across related topics; add a counterexample or variation when it resolves a likely confusion, without accumulating exercises.
-- **Select proofs for understanding.** Keep short explanatory derivations in the main text; usually omit complex proofs. Put a few important proofs or supplements in `> [!TIP]` or `> [!NOTE]` blocks with short titles, rather than moving every omitted proof there. The main text must remain understandable and usable without these blocks; keep applicability conditions in the main text.
-- **Guide with connected prose.** Use plain, direct language and transitions that reflect the actual progression or reasoning. Avoid forced contrasts, unexplained jargon, and formula-only jumps. Briefly recall or reference earlier material instead of repeatedly teaching it again.
-- **Keep the note structure simple.** Follow existing heading levels, numbering, and notation. Use bold phrases within sections and display important formulas separately. Use lists or tables for parallel properties, steps, or comparisons; explain ideas in paragraphs.
-- **Keep intuition accurate.** Distinguish easily confused objects and concepts, and retain assumptions that affect conclusions. Examples illustrate general claims but do not establish them. Check formulas and calculations; do not inherit source errors as stylistic conventions.
+- **遵循学习递进顺序。** 通过熟悉的想法、具体问题或自然引出的疑问引入概念，说明为什么需要它；酌情从具体到一般、从简单到复杂推进。根据内容自然调整结构，不要生搬硬套固定模板，也不要强行为每个主题塞入工程应用。
+- **赋予公式意义。** 说明必要前提并解释新出现的符号。借助几何意义、运算操作或实际含义，讲清楚公式里什么在变化、结果告诉了读者什么。类比用于辅助理解定义，而不是替代定义。
+- **用小算例讲清道理。** 挑选能直接暴露核心思想的简单例子，展示关键步骤及其目的，再解释结果含义。在相关主题之间复用算例；当反例或变体能消除常见混淆时适当补充，避免堆砌习题集。
+- **为理解而精选证明。** 简短且有助理解的推导保留在正文中；复杂证明通常省略。仅将少数重要的证明或延伸补充放入带简短标题的 `> [!TIP]` 或 `> [!NOTE]` 引用块中，不要把所有省去的证明都塞进去。正文在不看这些提示块的情况下必须依然通顺可用；适用条件留在正文中。
+- **用连贯叙述引导读者。** 使用平实直接的语言，让过渡自然体现实际的递进或推理脉络。避免生硬转折、未经解释的术语以及只摆公式不讲缘由的跳跃。对前面讲过的内容简要回顾或引用，而不是反复重讲。
+- **保持笔记结构简洁。** 沿用既有的标题层级、编号与符号约定。节内可用加粗短语突出重点，重要公式单独成行展示。并列性质、步骤或对比适合用列表或表格；思想讲解则用自然段落。
+- **让直观与准确并重。** 辨析容易混淆的对象与概念，保留会影响结论的假设条件。例子用于说明一般命题，不能替代一般性证明。核对公式与计算过程，不要把源材料里的错误当作风格习惯照搬下来。
 
-Before delivery, read for continuity, meaningful explanations of key formulas, useful examples, and proofs or supplements that interrupt the main thread. Remove repetition and expansions that do not help understanding.
+交付前通读全文，检查行文连贯性、关键公式是否有意义解释、算例是否有效，以及是否有打断主线的证明或补充。删去无助于理解的重复和枝蔓。
 
-## Output
+## 输出
 
-Return the requested prose directly for an answer-only task, or write the requested Markdown/text passage or file at its specified destination. Follow the existing Markdown dialect and asset paths when editing notes; preserve unrelated sections. Content prepared for a separate final format may be inline Markdown without a saved intermediate; retain its citations, asset bases, and heading constraints. Keep `[!TIP]` or `[!NOTE]` supplements within properly quoted blocks, including their titles, paragraphs, and formulas, so their boundaries from the main explanation remain clear.
+对于纯回复任务，直接返回所需正文；若指定了文件或落盘位置，则将所需 Markdown/文本段落或完整文件写入指定目标。编辑现有笔记时沿用其 Markdown 方言和资源路径，并保留无关章节。为其他最终格式（如 Word）准备的内容可直接使用内联 Markdown，不必额外保存中间文件，同时保留引用、资源基路径与标题约束。将 `[!TIP]` 或 `[!NOTE]` 补充内容（包括标题、段落与公式）完整置于规范的引用块内，确保与主线讲解界限清晰。

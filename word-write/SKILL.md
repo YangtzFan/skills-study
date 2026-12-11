@@ -1,73 +1,73 @@
 ---
 name: word-write
-description: Convert Markdown content into Word documents (.docx), creating files or inserting and replacing content in existing documents while respecting template styles. Use when Markdown is the content source and a Word file is the deliverable; reading or answer-only drafting alone does not require this skill.
+description: 将 Markdown 内容转换为 Word 文档（.docx），支持新建文件或在现有文档中插入与替换内容并遵循模板样式。当以 Markdown 为内容源且交付物为 Word 文件时使用；单纯阅读或纯文本起草不需要本技能。
 ---
 
-# Word Write
+# Word 文档写入（Word Write）
 
-## Contract
+## 契约
 
-Markdown is the source of the content written into Word. Accept a Markdown file or inline Markdown, its referenced assets, an optional existing Word document or template, and the intended output location. Convert its structure and inline formatting into native Word content, either as a new document or within the requested range of an existing document. The existing Word file supplies the destination structure and styles; the Markdown supplies the new or replacement content.
+以 Markdown 作为写入 Word 的内容源。接受 Markdown 文件或内联 Markdown、其引用的资源文件、可选的现有 Word 文档或模板以及预期输出位置。将其结构与行内格式转换为原生 Word 内容，可生成新文档或写入现有文档的指定范围。现有 Word 文件提供目标结构与样式，Markdown 提供新增或替换内容。
 
-If drafting is part of the request, prepare the content as Markdown before conversion. Inline Markdown is sufficient; do not require a physical `.md` intermediate unless requested or useful for reproducibility. If neither source Markdown nor authorization to draft is available, ask for the missing content. Do not silently expand this workflow into arbitrary Word-only editing.
+若请求包含内容起草，先将内容组织为 Markdown 再执行转换。内联 Markdown 即可满足要求；除非用户要求或利于复现，否则不必强制保存物理 `.md` 中间文件。若既无源 Markdown 又无起草授权，应先向用户索取缺失内容。不要把本流程静默扩展为任意的纯 Word 编辑。
 
-Use the supplied Markdown and assets directly. Existing valid content and source citations remain authoritative within the requested conversion scope; document placement and style inspection are part of this operation.
+直接使用提供的 Markdown 与资源。在所请求的转换范围内，既有的有效内容与来源引用保持权威性；文档定位与样式检查属于本操作的一部分。
 
-## Resolve the operation
+## 明确操作细节
 
-- Carry forward the source Markdown, destination, template, and formatting requirements. Preserve supplied wording and semantics unless editing is authorized; conversion removes syntax markers by interpreting them, not by rewriting the prose.
-- For existing files, identify the target by heading, bookmark, table label, placeholder, or distinctive surrounding text. Inspect all matching locations before changing them. Ask only when ambiguous matches would change which content is edited.
-- Inspect the actual document structure and relevant styles, sections, tables, headers, footers, and existing review markup before choosing an editing method. A flattened text extraction cannot establish layout fidelity.
-- Respect the requested destination. Otherwise save a clearly named `.docx` in the user's task workspace, outside the skill installation. If no eligible task workspace or output path is known, ask for the output location rather than writing into the installation. Preserve the original by default with a separate output; an explicit request to overwrite authorizes that write, subject to host permissions. Do not require another confirmation for an already authorized edit.
+- 延续源 Markdown、输出目标、模板与格式要求。除非获授权改写，否则保留原文措辞与语义；转换是通过解析语法标记来消除标记，而不是改写正文。
+- 处理现有文档时，通过标题、书签、表格标签、占位符或具有区分度的上下文定位目标。修改前先检查所有匹配位置，仅当多处歧义会改变编辑对象时才向用户确认。
+- 在选择编辑方式前，先检查实际文档结构以及相关样式、分节、表格、页眉页脚和既有审阅修订。扁平化纯文本抽取无法判断版式保真度。
+- 遵守用户指定的输出位置；未指定时在任务工作区内（技能安装目录之外）保存命名清晰的 `.docx`。若既无可用任务工作区也无输出路径，应询问保存位置，而非写入技能安装目录。默认通过另存为保留原文件；用户明确要求覆盖时，在宿主权限允许下可直接覆写，无需对已授权编辑重复确认。
 
-## Choose available tools
+## 选择可用工具
 
-Inspect installed libraries and exposed tools before relying on them. Prefer the least invasive available method that can preserve the features involved:
+依赖任何库或工具前先检查本地已安装环境与暴露工具，优先选择侵入性最小且能保留所涉特性的可用方案：
 
-| Situation | Suitable approach |
+| 场景 | 适用方案 |
 | --- | --- |
-| Markdown to a new document | Available local Pandoc with a reference `.docx` when appropriate, or a Markdown parser plus `python-docx`/a capable Word tool |
-| Markdown into an existing document | Parse Markdown and insert native Word blocks into the selected range, using destination styles; preserve unrelated content |
-| Targeted changes in an existing `.docx` | Edit the relevant runs/elements; preserve surrounding package parts and relationships |
-| Precise Word pagination, field updates, advanced equations, or review markup | Available Microsoft Word automation or a document tool with demonstrated support |
-| Legacy `.doc` input | Use an available genuine converter or Word; renaming the extension is not conversion |
-| `.docm`, signed documents, or embedded objects | Choose a method that preserves the required features; disclose conversion or signature consequences before a consequential write |
+| Markdown 生成新文档 | 使用可用的本地 Pandoc（适当时配合 reference `.docx`），或 Markdown 解析器加 `python-docx`/具备相应能力的 Word 工具 |
+| Markdown 写入现有文档 | 解析 Markdown 并将原生 Word 块级元素插入选定范围，沿用目标样式，保留无关内容 |
+| 现有 `.docx` 局部定点修改 | 直接编辑相关 run/元素，保留周边文档包部件与关系 |
+| 精确 Word 分页、域更新、复杂公式或审阅修订 | 使用可用的 Microsoft Word 自动化或经证实支持对应特性的文档工具 |
+| 旧版 `.doc` 输入 | 使用可用的真正格式转换器或 Word；修改扩展名不等于格式转换 |
+| `.docm`、带签名文档或嵌入对象 | 选择能保留必要特性的方案；在重要写入前说明转换或签名失效的后果 |
 
-Read [references/docx-editing.md](references/docx-editing.md) when using `python-docx`, manipulating OOXML, or handling mixed Chinese/Latin formatting. Do not silently round-trip a complex document through a tool that cannot preserve its required features. If no available method meets the requirement, explain the concrete limitation and retain usable work.
+当使用 `python-docx`、操作 OOXML 或处理中英文混排格式时，阅读 [references/docx-editing.md](references/docx-editing.md)。不要静默让复杂文档经由无法保留其必需特性的工具往返转换。若没有可用方法满足要求，应说明具体限制并保留可用工作成果。
 
-Local processing is the default. Do not upload source documents to online converters or other external services without applicable authorization. Do not execute embedded macros. Word automation must close only documents and application instances owned by the task; never kill a user's Word session to release a lock.
+默认全程本地处理。未经相应授权，不得将源文档上传至在线转换器或其他外部服务。不要执行文档中嵌入的宏。使用 Word 自动化时仅关闭由当前任务打开的文档与应用实例，绝不得强杀用户的 Word 进程以解除文件锁。
 
-## Convert Markdown semantics
+## 转换 Markdown 语义
 
-Read [references/markdown-to-word.md](references/markdown-to-word.md) for source handling, mappings, and conversion-specific verification. Establish the Markdown dialect from the source and requested features, including tables, footnotes, math, or other extensions. Use a real parser or converter; regex stripping and literal Markdown pasted into Word do not fulfill conversion.
+阅读 [references/markdown-to-word.md](references/markdown-to-word.md) 了解源处理、语义映射与转换专项校验。根据源内容与所求特性确定 Markdown 方言（含表格、脚注、数学公式或其他扩展）。必须使用真正的解析器或转换器；靠正则剥离标记或把原始 Markdown 文本直接粘贴进 Word 均不算完成转换。
 
-Map headings, paragraphs, emphasis, links, lists, tables, code, and images into their corresponding Word structures. Preserve their order and nesting. Apply the destination's style mapping, including any requested heading-level offset. Report unsupported substantive constructs rather than silently dropping them. Resolve asset paths against the Markdown file's directory or an explicit base for inline input.
+将标题、段落、强调、链接、列表、表格、代码与图像映射为对应的 Word 结构，保留先后顺序与嵌套层级。应用目标文档的样式映射（包括任何要求的标题级别偏移）。对不支持的实质性语法结构如实报告，不得静默丢弃。资源路径相对于 Markdown 文件所在目录解析，内联输入则按显式指定的资源基路径解析。
 
-For an existing Word document, convert only the supplied Markdown into the requested target range. A Pandoc reference document supplies styles and layout defaults; it does not merge content into an existing document or preserve its body automatically. Do not regenerate the whole destination when only a section was requested.
+写入现有 Word 文档时，仅将提供的 Markdown 转换并写入所请求的目标范围。Pandoc 的 reference document 仅提供样式与版面默认值，不会自动把内容合并进现有文档或保留其原有正文。仅要求修改局部章节时，不要整篇重生成目标文档。
 
-## Write and format
+## 写入与排版
 
-- Reuse template styles and section settings. For new documents, use semantic heading, paragraph, caption, and list styles; choose restrained defaults when no specification exists. Do not impose a thesis or official-document format unless requested.
-- Match the requested insertion position and preserve body order, including interleaved tables. When appending, account for the final section properties; do not accidentally place content outside the document body or change earlier section settings.
-- Preserve unaffected text and formatting, numbering, table merges, hyperlinks, fields, bookmarks, headers, footers, and page/section breaks. Treat unsupported features explicitly rather than claiming universal fidelity.
-- For Chinese text, set East Asian fonts where needed as well as Latin fonts; use real paragraph spacing, indents, and line spacing instead of manual spaces and blank lines. Use real numbering when an editable numbered list is required.
-- Insert tables as tables and images with appropriate dimensions and captions. Preserve image aspect ratios and fit within usable page width. Do not replace an editable table with a screenshot unless requested.
-- Keep quotations, citations, numbers, and source labels faithful to supplied evidence. Do not invent references or populate unknown substantive template values as facts. Mark unresolved values visibly only when a draft is acceptable.
-- Comments, tracked changes, citations, contents, and page numbers are document features, not merely styled text. Create them through supported mechanisms when requested. Do not silently accept existing revisions or flatten fields into their displayed text.
+- 复用模板样式与分节设置。新建文档时使用语义化的标题、正文、题注和列表样式；无明确规范时采用克制的默认排版，除非用户要求否则不要强加论文或公文格式。
+- 严格匹配要求的插入位置并保持正文顺序（含穿插其中的表格）。在文末追加内容时注意末尾分节属性（sectPr），避免误将内容放到正文外或改动前文分节设置。
+- 保留未受影响的文本与格式、编号、合并单元格、超链接、域、书签、页眉页脚以及分页/分节符。对不受支持的特性明确说明，不要宣称绝对无损保真。
+- 处理中文文本时，除西文字体外，按需正确设置东亚字体；使用真实的段间距、缩进与行距，而非手动敲空格和空行。需要可编辑编号列表时使用真正的 Word 编号机制。
+- 表格按原生表格插入，图像按合适尺寸插入并配题注，保持图像宽高比且不超出可用版心宽度。除非用户要求，否则不要用截图替代可编辑表格。
+- 引文、参考文献、数值与来源标注忠实于提供的证据。不要编造参考文献，也不要把未知的实质性模板占位字段当成事实填入；仅在草稿可接受时显眼标出待填项。
+- 批注、修订追踪、引文、目录与页码属于文档功能对象，而非仅靠样式伪装的纯文本；用户要求时应通过受支持机制创建。不要静默接受既有修订，也不要把域压平为静态显示文本。
 
-## Save and verify
+## 保存与核验
 
-Save to a temporary sibling file where practical, validate it, then place it at the final destination. Do not overwrite a locked document or leave a partial file presented as the completed deliverable.
+可行时先写入同目录临时文件，校验通过后再替换至最终目标位置。不要覆盖处于锁定状态的文档，也不要把残缺文件当作已完成交付物。
 
-Verification should follow the scope and features actually changed:
+核验力度应与实际变更范围及涉及特性相匹配：
 
-1. Confirm the saved file exists, is nonempty, and can be reopened by the chosen reader. For `.docx`, check ZIP integrity and the required document package parts.
-2. Compare the source Markdown's parsed blocks and inline semantics with the converted Word range: text, heading hierarchy, order, list nesting, table dimensions, links, images, code, and any requested extensions. Check insertion location and occurrence counts. For targeted edits, confirm surrounding structures remain intact. Account for Markdown syntax being consumed during conversion; raw text equality or a whole-document phrase search is insufficient.
-3. When layout matters, render with an available Word or compatible renderer and inspect affected pages for overflow, clipping, broken tables, headings stranded at page ends, or blank pages. Inspect the whole document when template or section changes can affect every page. Keep renders separate from the requested Word deliverable.
-4. Update fields through a capable engine when needed, then recheck. A request to update fields on open does not prove that fields, contents, references, or page numbers have been recalculated. Renderer differences do not prove identical Word pagination.
+1. 确认已保存文件存在、非空且能被所选读取器重新打开。对 `.docx` 检查 ZIP 完整性及必需的文档包部件。
+2. 将源 Markdown 解析后的块级与行内语义与转换后的 Word 目标范围逐项核对：文本、标题层级、顺序、列表嵌套、表格维度、链接、图像、代码及所要求的扩展特性。核对插入位置与出现次数；局部编辑时确认周边结构完好。由于转换会消耗 Markdown 语法标记，仅靠原文字符串相等或整篇关键词搜索并不足以完成校验。
+3. 当版式重要时，使用可用的 Word 或兼容渲染器渲染并检查受影响页面，排查溢出、裁切、断表、标题孤立在页底或多余空白页。若模板或分节改动可能波及全篇，则通查整篇文档。渲染图与所求 Word 交付物分开存放。
+4. 需要时通过具备相应能力的引擎更新域，更新后再复查。仅设置“打开时更新域”不能证明域、目录、交叉引用或页码已重新计算。不同渲染器的结果一致也不能证明与 Microsoft Word 分页完全相同。
 
-When rendering or a required feature is unavailable, state precisely what was checked and what remains unverified. Structural checks alone do not establish visual fidelity. Do not claim that an unopened file was tested in Microsoft Word.
+若渲染器或某必需特性不可用，准确说明已检查项与未核验项。仅靠结构检查不能证明视觉版式保真；不要宣称未经打开检查的文件已在 Microsoft Word 中测试通过。
 
-## Delivery
+## 交付
 
-Return a clickable link to the final Word file, a brief description of what was written or changed, and any material unresolved issue. Report the final artifact rather than only a script, plan, or pasted draft. Preserve user-requested originals and deliverables; remove only task-owned disposable files when appropriate.
+返回最终 Word 文件的可点击链接、简要说明写入或修改的内容，以及任何实质性未决问题。交付重点是最终文件本身，而非仅提供脚本、计划或粘贴的草稿。保留用户要求的原始文件与交付物，仅在适当时清理任务自有的临时文件。

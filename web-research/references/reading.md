@@ -6,7 +6,7 @@ This is an internal `web-research` reference, not a separate skill. Read the sup
 
 - Use available public URL readers, direct HTTP, or real browsers. JavaScript-dependent pages may use [public-browser guidance](public-browser.md) within the authorized public-reading task.
 - Save an HTTP-served PDF under the task `downloads/` directory. Download verification does not establish that its contents have been extracted.
-- Full-text paper reading follows the shared [retained-source rule](../../research-browser/SKILL.md#work-directory-contract). Label metadata/abstract evidence when no validated full-text file is available.
+- Full-text paper reading follows the shared [retained-source rule](../../research-browser/SKILL.md#工作目录约定). Label metadata/abstract evidence when no validated full-text file is available.
 - Do not forward private, authenticated, signed, or token-bearing URLs to a third-party reader service.
 
 ## Preferred Tools
@@ -83,7 +83,7 @@ For an internal extraction handoff, use this structure. For a download-only task
 
 ## Failure and Security
 
-- Apply the [shared external-call budget](../../research-browser/SKILL.md#shared-external-call-budget). Fetch retries, reader-service changes, and browser fallbacks consume the same operation budget; reprocessing an already-fetched body locally does not consume a network attempt.
+- Apply the [shared external-call budget](../../research-browser/SKILL.md#共享外部调用预算). Fetch retries, reader-service changes, and browser fallbacks consume the same operation budget; reprocessing an already-fetched body locally does not consume a network attempt.
 - For HTTP 403 or 404 responses, report the status rather than retrying the same request. For HTTP 429, transient network errors, timeouts, or HTTP 5xx, retry only within the shared policy. Do not fabricate inaccessible page content.
 - If extraction is empty, classify the result before trying one suitable fallback within the remaining budget: blank content, JavaScript shell, redirect wrapper, and explicit verification require different responses. Browser rendering is available under the public-browser guidance; a missing capability or unapproved data transfer must be reported precisely rather than replaced by invented content.
 - On an explicit CAPTCHA or unusual-traffic page, stop automated resubmission in that session. Let the user complete verification only when an authorized interactive capability is available, verify completion, and otherwise report the restriction. Do not infer an IP-only cause from generic traffic warnings.

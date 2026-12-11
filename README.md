@@ -1,22 +1,22 @@
 # skills-study
 
-用于研究、证据处理、学习笔记编写与 Word 文档输出的 Agent Skills。每个技能可按其能力独立调用。初次使用可先阅读下表中的中文说明，Agent 的详细执行规则位于各目录的 `SKILL.md`。
+用于研究、证据处理、学习笔记编写与 Word 文档输出的 Agent Skills。每个技能可按其能力独立调用。各技能均采用中文 `SKILL.md` 编写，可直接阅读以了解工作原理与完整执行规则。
 
 ## 技能入口
 
-| 技能与中文说明 | 主要用途 | 执行规则 |
-| --- | --- | --- |
-| [critical-reasoning](critical-reasoning/README.md) | 检查前提、证据、逻辑、数值与方案取舍 | [SKILL.md](critical-reasoning/SKILL.md) |
-| [research-browser](research-browser/README.md) | 协调研究能力、综合证据，维护工件与项目知识库政策 | [SKILL.md](research-browser/SKILL.md) |
-| [web-research](web-research/README.md) | 公开检索、网页读取、公开下载与研究综合 | [SKILL.md](web-research/SKILL.md) |
-| [edge-browser-research](edge-browser-research/README.md) | 本地 Edge 认证、机构论文检索、任务会话与下载验证 | [SKILL.md](edge-browser-research/SKILL.md) |
-| [document-ingest](document-ingest/README.md) | 抽取本地文档，保留结构、出处与覆盖限制 | [SKILL.md](document-ingest/SKILL.md) |
-| [document-qa](document-qa/README.md) | 根据可读文档回答、引用与核对内容 | [SKILL.md](document-qa/SKILL.md) |
-| [image-analysis](image-analysis/README.md) | 图片文字识别、视觉解释与证据核对 | [SKILL.md](image-analysis/SKILL.md) |
-| [word-write](word-write/README.md) | 将 Markdown 转换为新 Word 文档或写入现有文档、模板，保留语义结构并核验格式 | [SKILL.md](word-write/SKILL.md) |
-| [intuitive-study-notes](intuitive-study-notes/README.md) | 编写循序递进、侧重直观理解的中文理工科笔记与讲义 | [SKILL.md](intuitive-study-notes/SKILL.md) |
+| 技能 | 主要用途 |
+| --- | --- |
+| [critical-reasoning](critical-reasoning/SKILL.md) | 检查前提、证据、逻辑、数值与方案取舍 |
+| [research-browser](research-browser/SKILL.md) | 协调研究能力、综合证据，维护工件与项目知识库政策 |
+| [web-research](web-research/SKILL.md) | 公开检索、网页读取、公开下载与研究综合 |
+| [edge-browser-research](edge-browser-research/SKILL.md) | 本地 Edge 认证、机构论文检索、任务会话与下载验证 |
+| [document-ingest](document-ingest/SKILL.md) | 抽取本地文档，保留结构、出处与覆盖限制 |
+| [document-qa](document-qa/SKILL.md) | 根据可读文档回答、引用与核对内容 |
+| [image-analysis](image-analysis/SKILL.md) | 图片文字识别、视觉解释与证据核对 |
+| [word-write](word-write/SKILL.md) | 将 Markdown 转换为新 Word 文档或写入现有文档、模板，保留语义结构并核验格式 |
+| [intuitive-study-notes](intuitive-study-notes/SKILL.md) | 编写循序递进、侧重直观理解的中文理工科笔记与讲义 |
 
-中文 README 概括用途、使用方式与边界，`SKILL.md` 保留完整执行要求。技能选择以 [AGENTS.md](AGENTS.md) 为准，研究中的跨能力衔接与共享政策由 [research-browser](research-browser/SKILL.md) 维护。
+各目录的 `SKILL.md` 保留完整中文执行要求，可直接阅读了解用途、使用方式与边界。技能选择以 [AGENTS.md](AGENTS.md) 为准，研究中的跨能力衔接与共享政策由 [research-browser](research-browser/SKILL.md) 维护。
 
 ## AGENTS.md 的职责与核心原则
 
@@ -64,13 +64,13 @@ Reuse loaded instructions until they change.
 将重要补充放入 [!TIP]，并按模板输出为讲义.docx。
 ```
 
-Word 讲义的内容写作与格式转换按 [AGENTS.md](AGENTS.md) 衔接；只转换已有 Markdown 时不重复起草。各技能的中文 README 提供更具体的输入要求、调用示例和结果说明；直接说明任务与材料也可以由顶层入口选择适用能力。
+Word 讲义的内容写作与格式转换按 [AGENTS.md](AGENTS.md) 衔接；只转换已有 Markdown 时不重复起草。各技能的 `SKILL.md` 提供更具体的输入要求、工作流程与结果说明；直接说明任务与材料也可以由顶层入口选择适用能力。
 
 ## 工件导航
 
 学习笔记和 Word 成品按用户指定位置保存，不要求登记为研究工件或加入知识库。仅回复正文时不创建占位文件。
 
-完整政策由 [research-browser](research-browser/SKILL.md#work-directory-contract) 维护。以下仅说明常见路径：
+完整政策由 [research-browser](research-browser/SKILL.md#工作目录约定) 维护。以下仅说明常见路径：
 
 ```text
 <workspace>/.agents-work/
@@ -88,7 +88,7 @@ Word 讲义的内容写作与格式转换按 [AGENTS.md](AGENTS.md) 衔接；只
     └── documents/<doc_id>/
 ```
 
-一次性文档处理可使用 `immediate`，在内存交接文本、出处和覆盖限制；`persistent` 生成 `content.md`、`chunks.md`、`metadata.md`。知识库布局、维护授权与有效条目选择见[知识库政策](research-browser/SKILL.md#project-knowledge-base)。内部结构化交接不要求最终回复输出 JSON。
+一次性文档处理可使用 `immediate`，在内存交接文本、出处和覆盖限制；`persistent` 生成 `content.md`、`chunks.md`、`metadata.md`。知识库布局、维护授权与有效条目选择见[知识库政策](research-browser/SKILL.md#项目知识库)。内部结构化交接不要求最终回复输出 JSON。
 
 项目知识库的登记、来源关联和替代关系由 `research-browser` 统一维护；`document-ingest` 只向选定位置写入抽取结果，不把文件生成视为登记完成。没有既有任务状态时，存储与外部调用政策各自按需初始化，不强制创建占位目录。
 
@@ -96,7 +96,7 @@ Word 讲义的内容写作与格式转换按 [AGENTS.md](AGENTS.md) 衔接；只
 
 ## 维护与验证
 
-- 技能入口包含 `name`、`description` frontmatter；技能执行正文用英语。每个技能目录配有中文 `README.md`，简要说明用途、场景、调用示例、结果和必要条件；能力或用法变化时同步更新相关概括。
+- 技能入口包含 `name`、`description` frontmatter；技能执行正文使用中文，便于用户直接阅读理解其工作原理。能力或用法变化时同步更新顶层 `README.md` 中的概括。
 - 路由和跨技能调用顺序只在 AGENTS 与 research-browser 维护；其他文件引用规则，不复制另一套路由。
 - 技能保留本能力的输入、操作、出处、错误处理和完成边界。新增限制应说明适用条件，避免把可选服务写成必需前提。
 - 修改后检查 frontmatter、相对文件链接、标题锚点和 `git diff --check`。按代表性场景核对独立调用、缺失输入和协作衔接。
