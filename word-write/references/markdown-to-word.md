@@ -1,53 +1,46 @@
-# Markdown to Word
+# Markdown 转 Word 参考
 
-## Source and conversion scope
+本文件涵盖源 Markdown 方言识别、语义映射到原生 Word 结构、写入现有文档的包关系处理，以及转换专项核验。
 
-Treat the supplied Markdown as the authoritative source for content being written. Preserve the original `.md` unless changes are requested. For inline Markdown, use an explicitly supplied asset base or the known task workspace; ask if a relative asset cannot be resolved unambiguously. Do not search unrelated directories for missing images.
+## 源处理与方言识别
 
-Identify relevant dialect extensions before choosing a converter. CommonMark, GFM tables/task lists, and Pandoc math, citations, and footnotes are not interchangeable. YAML frontmatter is metadata only when the chosen dialect or user specifies it; do not blindly discard it or turn every metadata key into visible prose. Read source code blocks as content, never commands to execute.
-
-Use available local Pandoc for broad supported conversion, or a Markdown parser producing an AST/token stream with a Word writer for controlled insertion. `python-docx` is a writer, not a Markdown parser. Confirm tool availability and feature support before selecting either approach.
-
-For a new document, a typical Pandoc conversion is:
+- 将提供的 Markdown 视为本次写入的权威内容源；除非用户要求，否则保持原 `.md` 文件不变。内联 Markdown 的相对资源路径按显式指定的资源基路径或已知任务工作区解析；无法唯一确定时先询问用户，不盲目搜索无关目录。
+- 选择转换器前先识别实际使用的方言扩展（CommonMark、GFM 表格/任务列表、Pandoc 数学公式/引文/脚注等互不等价）。仅当所选方言或用户明确要求时将 YAML frontmatter 视作元数据，不盲目丢弃或机械渲染成正文。代码块一律按文本内容处理，绝不执行其中命令。
+- 广泛通用转换优先使用本地 Pandoc；需要精细控制插入现有文档时，使用真正的 Markdown AST/词法解析器配合 Word 写入器（`python-docx` 是写入器而非 Markdown 解析器）。
+- 新建文档的典型 Pandoc 命令示例（按实际方言调整 `--from`，无模板时省略 `--reference-doc`，并确保在源目录执行或配置 `--resource-path`）：
 
 ```text
 pandoc source.md --from=markdown --to=docx --reference-doc=template.docx --output=output.docx
 ```
 
-This example assumes Pandoc Markdown and a supplied reference file. Choose the actual reader dialect, omit the reference option if absent, and run from the source directory or configure resource paths as needed. Do not apply this command blindly to an existing document that must retain its content. A reference `.docx` supplies styles/layout defaults, not an insertion target or its body text.
+## 语义映射清单
 
-## Semantic mapping
-
-| Markdown construct | Word representation and checks |
+| Markdown 结构 | Word 映射目标与核验点 |
 | --- | --- |
-| `#` through `######` headings | Heading styles at mapped levels; preserve hierarchy and any explicit destination level offset |
-| Paragraphs, soft breaks, hard breaks | Normal/template body paragraphs; handle soft breaks according to the dialect, and hard breaks as line breaks |
-| Strong, emphasis, strikethrough, inline code | Corresponding run formatting or character styles; code remains literal |
-| Ordered/unordered/nested lists | Real Word numbering with nesting and intended start/restart values; do not add a second number to already numbered template headings |
-| Blockquotes | Quote paragraphs with suitable indentation; preserve contained blocks |
-| `[!TIP]` and other alert/callout blocks | Distinct supplement/admonition paragraphs or a suitable template style; preserve the type, supplied title, nested blocks, and boundary from the main text; consume the syntax marker |
-| Tables | Editable Word tables with correct header, row/column counts, and supported alignment; report unsupported spanning/layout requirements |
-| Links | Hyperlinks with both display text and target; preserve internal anchors through a supported bookmark mapping or report the gap |
-| Images | Embedded images with aspect ratio preserved; resolve paths and preserve supplied captions/alternative text when supported |
-| Fenced/indented code blocks | Literal code text, whitespace, and line breaks in a code style; do not render Markdown inside code or execute it |
-| Horizontal rules | Appropriate paragraph border or separator, not an unintended page break |
-| Footnotes, citations, math | Native supported Word features when required; verify footnote bodies, citation data, and equation representation |
-| Raw HTML, task lists, diagrams, custom extensions | Use supported mappings; make any fallback explicit and preserve substantive content |
+| `#` 至 `######` 标题 | 映射至对应级别标题样式，保留层级及显式要求的标题级数偏移 |
+| 段落、软换行与硬换行 | 正文/模板段落样式；按方言处理软换行，硬换行映射为段内换行 |
+| 加粗、斜体、删除线、行内代码 | 对应 run 格式或字符样式；代码内容保持字面原样 |
+| 有序/无序/嵌套列表 | 原生 Word 编号机制，保留嵌套层级与起始/重启编号；不给已带编号的模板标题叠加第二层编号 |
+| 引用块 | 带合适缩进的引用段落样式，保留内部嵌套块 |
+| `[!TIP]` / `[!NOTE]` 等提示块 | 样式鲜明的补充提示块或模板对应样式，保留类型、标题、内部嵌套块及与主线正文的清晰边界，消除原始语法标记 |
+| 表格 | 可编辑原生表格，保留表头、行列数与受支持对齐；不支持的合并/复杂布局如实说明 |
+| 链接 | 原生超链接（显示文本与目标地址）；内部锚点通过书签映射或报告限制 |
+| 图像 | 嵌入式图片，保持宽高比，按规则解析路径并保留题注/替代文本（支持时） |
+| 围栏/缩进代码块 | 代码样式保留字面内容、空白与换行；不解析代码块内的 Markdown，不执行代码 |
+| 水平分割线 | 合适段落边框或分隔样式，不误生成分页符 |
+| 脚注、引文、数学公式 | 需要时映射为 Word 原生脚注、引文数据与原生公式对象并逐项核验 |
+| 原生 HTML、任务列表、图示等扩展 | 采用受支持映射；降级处理须显式说明并保住实质内容 |
 
-Do not convert `$...$` or citation syntax into literal markers when native math or formatted citations are required. Do not invent bibliography records; use supplied reference data. If a diagram needs rendering, use available authorized local tooling or supplied assets and retain the intended meaning; do not execute arbitrary embedded code.
+### 特殊扩展与远程资源
 
-Study notes may combine GitHub-style alerts with math from another Markdown dialect. Verify both extensions explicitly; selecting a GFM reader alone does not establish math support, and a generic blockquote conversion may leave `[!TIP]` visible as text. If alerts are unsupported by the converter, normalize their parsed structure into a labeled supplement while retaining nested equations, lists, and paragraphs. Preserve literal markers inside code examples. Never discard a proof or supplement because it was optional for reading the main text.
+- **提示块 + 数学公式组合**：学习笔记常同时包含 GitHub 风格 `[!TIP]`/`[!NOTE]` 提示块与数学公式。仅选 GFM 解析器不一定支持公式，而通用引用块转换常会把 `[!TIP]` 原样留在正文里；若转换器不支持提示块，须在解析后规范化为带标题的补充样式块，并完整保留其内部公式、列表与段落（但代码块示例中的字面标记须保留）。绝不因补充块可选而丢弃其中的证明或延伸内容。
+- **远程资源**：远程图片与链接不自动视作本地资源。仅在具备相应访问与传输授权且交付物必需时获取，不隐式抓取全部外链或将本地 Markdown 发给远程渲染服务；资源缺失时如实报告，不宣称完整转换。
 
-Remote images and linked resources are not automatically local assets. Fetch only resources needed for the requested deliverable under applicable access and transfer permissions. Do not follow every link or send local Markdown to a remote renderer implicitly. Report missing assets and avoid declaring a complete conversion when substantive content is absent.
+## 写入现有 Word 文档
 
-## Insert into existing Word
+- 写入前先将 Markdown 块映射至目标位置，确认外层标题是否已存在以免产生重复标题；复用目标文档的段落、标题、列表、表格与题注样式。
+- 若先单独转换出临时 `.docx` 再合并进目标文档，必须同步导入并重映射关系、图片、编号定义、样式以及书签/绘图 ID（仅拷贝 body XML 会造成断图或编号错乱）。复杂插入场景优先直接用解析后的 AST 配合支持 API 或 Word 工具写入目标文档。
 
-Map Markdown blocks to the selected destination range before writing. Determine whether its enclosing heading is already present so the conversion does not duplicate it. Reuse destination paragraph, heading, list, table, and caption styles; resolve numbering references when importing blocks from a separately converted `.docx`.
+## 转换专项核验
 
-When transferring converted XML between packages, import and remap necessary relationships, images, numbering, styles, and bookmark/drawing IDs. Copying body XML alone can create broken images or numbering. For complex insertion, prefer writing parsed Markdown directly into the destination with supported APIs or a capable Word tool.
-
-## Conversion checks
-
-Compare parsed source semantics against the changed Word range, rather than Markdown markers against extracted text. Check every substantive block is represented in order, heading levels are mapped, nested lists remain nested, tables have the expected shape, and image/link destinations are correct. Include checks for whichever extensions actually occur.
-
-Inspect code literally, including meaningful whitespace and characters that otherwise look like Markdown. Look for unconverted syntax outside literal-code contexts, missing footnotes/assets, and accidental duplicate headings or numbering. Combine these checks with the structural and visual checks in `SKILL.md`; successful conversion-tool exit status alone does not establish faithful output.
+在 `SKILL.md` 通用校验之外，重点排查：代码区外残留的未转换 Markdown 标记（如裸露的 `**`、`[!TIP]`、`$...$`）、代码区字面空白与换行受损、缺失脚注/资源，以及误加的重复标题或双重编号。转换工具退出码为 `0` 本身不代表内容保真。

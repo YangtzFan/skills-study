@@ -1,0 +1,3 @@
+interface:
+  display_name: "文档抽取"
+  short_description: "使用本地解析器抽取本地文档文本、结构、锚点与覆盖限制，不含独立图像"

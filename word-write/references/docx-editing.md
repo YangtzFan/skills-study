@@ -1,44 +1,36 @@
-# Practical DOCX Editing
+# DOCX 编辑实践参考
 
-Read the sections relevant to the chosen tool and document features. These notes describe implementation hazards, not a requirement to use Python or OOXML for every task.
+按实际选用的工具与文档特性阅读相关章节；本文件总结常见实现陷阱，并非要求每项任务都使用 Python 或直接编辑 OOXML。
 
-## Inspect before editing
+## 编辑前结构检查
 
-A `.docx` is an OOXML ZIP package. Main body content is usually in `word/document.xml`; styles, numbering, headers, footers, comments, footnotes, and media have separate parts and relationships. Inspect what the operation needs, while accounting for features the chosen tool may discard.
+- `.docx` 本质是 OOXML ZIP 包：正文通常位于 `word/document.xml`，而样式、编号、页眉页脚、批注、脚注与媒体资源分布在独立部件与关系中。编辑前先检查所需部件，并评估所选工具可能丢弃的高级特性。
+- `Document.paragraphs` 不等于整篇文档：表格、嵌套单元格、文本框、页眉页脚与修订标记均可能包含文本。应使用支持文档顺序的块级遍历接口，绝不凭 `Document.paragraphs` 扫描宣称覆盖全文。
+- 定点修改前先记录目标的结构上下文与预期匹配次数。文本解析器给出的页码不是可靠插入锚点，应使用稳定结构锚点或渲染器定位。
 
-`Document.paragraphs` alone does not represent the full document: tables, nested cells, text boxes, headers/footers, and review markup can contain additional text. Use supported body iteration APIs where available, or inspect block elements in document order. Do not claim complete coverage from a body-paragraph scan.
+## Python 与 OOXML 操作陷阱
 
-For a targeted edit, record the target's structural context and expected occurrence count before modifying it. Page numbers from a text parser are not reliable insertion anchors; use a capable renderer or a stable structural anchor.
+- 导入 `python-docx` 前先确认本地已安装。
+- 给 `paragraph.text` 或 `cell.text` 直接赋值会整体替换内部 runs，清除行内格式、超链接、书签或域；仅在确需整段/整格替换时使用。
+- Word 常将一个连续词句拆分到多个 run 中。局部替换须跨逻辑文本定位，再把偏移映射回受影响的 run 并明确格式继承策略；除非专门处理，否则不要跨越域、超链接、书签或修订边界合并 run。
+- 跨文档或文档内复制 XML 时，若包含书签、绘图、批注或关系 ID，必须保证 ID 唯一并同步导入、重映射相关部件与媒体资源，否则易导致文档损坏。
+- 务必保留段落级分节符与文末 `w:sectPr`。页眉页脚可能默认“链接到前一节”，编辑一节可能波及邻节，仅在需求明确时取消链接。
+- 显式保存为 `.docx`。用库加载再保存并不保证保留所有不受支持的 Word 高级特性；若直接编辑包内 XML，须使用命名空间感知的 XML 工具，严禁对原始 XML 做宽泛正则替换，并校验受影响的关系目标与 ID。
 
-## Python and OOXML
+## 中文与中英文混排格式
 
-- Check that `python-docx` is installed before importing it. Install missing dependencies only under applicable host permissions; do not assume network access or introduce an online converter as a fallback.
-- Creating or assigning `paragraph.text` replaces runs and can remove inline formatting and features. Assigning `cell.text` similarly replaces cell content. Use these only when replacement of the whole affected structure is intended.
-- Word often splits a visible phrase across runs. Locate a match across logical text spans, then map offsets back to affected runs. Define how replacement formatting is inherited. Do not join across field, hyperlink, bookmark, or revision boundaries unless the operation deliberately handles them. A naive per-run replacement can miss the target; rebuilding a paragraph can destroy it.
-- For simple insertions, reuse the appropriate paragraph style and necessary paragraph properties. Do not copy XML with bookmark, drawing, comment, or relationship IDs without ensuring uniqueness and remapping references. Moving or copying content between packages also requires related parts and media.
-- Preserve `w:sectPr`, including paragraph-level section breaks and final body section properties. Headers and footers may be linked to earlier sections; editing one can affect others. Unlink only when the requested change requires independent content.
-- Save explicitly as `.docx`. Loading and saving with a library does not guarantee preservation of every unsupported Word feature; select another method when required features cannot be retained.
-- If editing a package directly, use namespace-aware XML tooling and preserve unmodified parts. Do not perform broad regex replacements on raw XML. Validate relationship targets and IDs affected by the edit.
+- `run.font.name` 通常只设置西文字体，东亚字符仍可能落到默认字体。显式指定中文字体时，须同时在对应样式或 run 上设置 `w:rFonts/@w:eastAsia`；模板依赖主题字体时应保留主题引用。宣称视觉一致前先核查本机是否安装了目标字体，字体回退会改变换行与分页。
+- 严格区分磅值（pt）与厘米（cm）、字号与行距。在 `python-docx` 中，数字行距代表倍数，而 `Pt(...)` 代表固定值；固定行高容易裁切高字符、公式或行内图片，应审慎设置行距规则。
+- Sizing 内容时按“页面宽 − 左右页边距 − 分栏间距”计算可用版心宽度，表格内嵌图/表还需按单元格净宽约束。长表格按需设置重复标题行与合理的跨页断行策略。
 
-## Chinese and mixed-script formatting
+## 域与审阅特性
 
-`run.font.name` generally sets Latin font attributes; East Asian glyphs may still use another font. For an explicitly chosen Chinese font, set `w:rFonts/@w:eastAsia` on the relevant style or run as well. Preserve theme-based fonts when the template relies on them. Check installed fonts before claiming visual equivalence; fallback can alter wrapping and pagination.
+- TOC、PAGE、交叉引用与引文域包含指令代码与缓存显示结果，`python-docx` 不是分页或域求值引擎。
+- `python-docx` 对修订追踪、Word 原生引文、文本框、部分公式与内容控件缺乏完整高层支持，应核查实际安装版本的 API 而非凭记忆假设。修订追踪必须使用正规修订元素与元数据，彩色文字或批注不能冒充修订追踪。
 
-Distinguish points from centimeters and font size from line spacing. In `python-docx`, a numeric paragraph line spacing is a multiple; a `Pt(...)` length expresses fixed spacing. Fixed line heights can clip tall glyphs, equations, or inline images. Set line-spacing rules deliberately.
+## 典型场景核验要点
 
-Use page dimensions minus margins and applicable gutters/columns when sizing content. Table-cell width further reduces usable width for nested images or tables. Control table autofit and column widths when required, and verify the rendered result. Long tables may need repeated header rows and deliberate row-splitting behavior.
-
-## Fields and review features
-
-TOC, PAGE, cross-reference, and citation fields contain instructions and cached results. Inserting a field or marking it for update is distinct from calculating it. `python-docx` is not a pagination or field-evaluation engine.
-
-`python-docx` does not provide complete high-level support for tracked changes, Word citations, text boxes, and every equation or content control. Check the installed version's actual APIs rather than assuming support or absence from memory. Tracked revisions require proper revision elements and metadata; colored text or a comment is not a tracked change.
-
-For advanced existing documents, prefer a capable Word tool when available or make a narrowly scoped package edit with explicit feature verification. If fidelity cannot be established, disclose the limitation instead of flattening the document silently.
-
-## Verification examples
-
-- **Append under a heading:** verify the new block appears before the next peer heading, after the intended existing content, and exactly once. Inspect adjacent tables or section breaks if present.
-- **Replace a phrase:** verify intended matches changed, unintended matches did not, and formatting outside matched spans remains intact. Include split-run text in the check when present.
-- **Populate a template:** check every required placeholder's resolved state and confirm intended headers, footers, and repeated locations. Do not assume all braces or underscores are placeholders.
-- **Change page layout:** render affected sections and inspect pagination, headers/footers, table fit, and image dimensions. Reopening the ZIP package is insufficient for this operation.
+- **在指定标题下追加**：核验新内容位于下一个同级标题之前、既有内容之后、且仅出现一次，并检查邻近表格或分节符。
+- **局部词句替换**：核验目标匹配已替换、非目标文本未变、匹配范围外格式完好，特别检查跨 run 拆分的文本。
+- **填充模板**：核验每个必填占位符状态及页眉页脚/重复区域，不把所有花括号或下划线都误判为占位符。
+- **页面版式调整**：必须渲染受影响章节检查分页、页眉页脚、表格适配与图片尺寸，仅靠重新打开 ZIP 包不足以核验。

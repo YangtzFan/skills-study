@@ -1,0 +1,3 @@
+interface:
+  display_name: "文档问答"
+  short_description: "基于可读文档文本或既有抽取工件检索作答，提供精确出处与覆盖说明"

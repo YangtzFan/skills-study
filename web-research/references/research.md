@@ -1,31 +1,23 @@
-# Iterative web research
+# 迭代网页研究指南（Research）
 
-Use for explicit public-web research requests, comparisons of public sources, multi-part questions, or claims whose uncertainty requires more than a focused lookup. Apply the shared [external-call budget](../../research-browser/SKILL.md#共享外部调用预算) and [storage rules](../../research-browser/SKILL.md#工作目录约定) when applicable. This workflow covers public discovery, reading, and synthesis; it does not require additional agents or new integrations.
+本文件为 `web-research` 执行多子问题、对比分析或高不确定性公开研究的内部参考，通用预算、安全与证据标准见 [SKILL.md](../SKILL.md)。本流程在单技能内完成公开检索、阅读与综合，不依赖额外协调器或新增集成。
 
-## Frame and allocate
+## 立项与预算分配
 
-Identify the user's question or decision, scope, time range, and the evidence that would change the answer. Ask only when a missing constraint would materially change the outcome; otherwise state a reasonable assumption and proceed. Briefly communicate the intended research direction for sustained work.
+- 先明确用户的核心问题或决策、适用范围、时间窗口以及足以改变结论的关键未知项。仅当缺失约束会实质改变结果时向用户澄清，否则说明合理假设并推进；较长研究开始前简要同步计划方向。
+- 在内存中维护紧凑的工作集：子问题、候选来源、已检查证据、分歧点与未解决缺口（仅当确实需要长期保留报告或交接时落盘为指定目录下的 UTF-8 Markdown）。
+- 在发现、阅读与核验之间合理分配剩余预算，优先攻克价值最高的未知项。相互独立的查询或抓取可在预留预算后并发执行；依赖前序结果的追问保持串行。即使明确要求深度研究，未经用户授权仍遵守默认预算上限。
 
-Maintain a small working set of subquestions, candidate sources, inspected evidence, conflicts, and unresolved gaps. Keep it in memory for an ordinary answer; persist Markdown research notes only when a durable handoff or report needs them, under the active task directory and registered in its index. Do not create a separate global research store.
+## 检索—阅读—修正循环
 
-Allocate the remaining calls across discovery, source reading, and verification. Start with the highest-value unknowns. Batch independent searches or reads when supported, reserving budget first; keep dependent queries and follow-up reads sequential. Explicitly deep research still uses the default limits unless the user authorizes a larger budget.
+1. **分题发现**：按 [检索指南](search.md) 为不同子问题寻找一手与权威来源，按问题实际需求决定来源数，不机械凑齐固定链接数。
+2. **深读溯源**：按 [阅读指南](reading.md) 打开高价值来源并核查支撑段落；遇到二手转述时尽量追溯至原始研究、公告、标准、数据集或官方文档。
+3. **证据台账**：为每个核心主张记录来源、精确原文/定位、日期或版本、实际检查覆盖度及不确定性；不将未打开的引用升格为已核验主张。
+4. **定向补缺**：识别对最终结论影响最大的证据缺口；仅在补齐该缺口可能改变结论且预算允许时再发起检索或阅读。同一子问题的细化沿用原逻辑操作计数与改写上限。
+5. **交叉与口径核对**：对争议性或高影响结论主动寻找独立证据与有力反例，先核查同源关系再判断是否构成独立证实。对比方案或数值时统一比较标准（版本、日期、工作负载、单位、基线），区分官方宣传、实测数据、作者观点与自身综合；出现分歧时不静默取平均，也不按来源数量少数服从多数。
 
-## Search, read, and revise
+## 收敛、交付与追问
 
-1. Discover sources for distinct subquestions using the search guidance. Prefer originals relevant to the actual scope, not a fixed number of links or domains.
-2. Open the promising sources and inspect the supporting passages using the reading guidance. Follow material references to the original study, rule, announcement, dataset, or documentation when accessible.
-3. Track each central claim with its source, exact evidence/locator, date or version, inspected coverage, and remaining uncertainty. An inference should identify which evidence supports it; a search snippet remains a discovery lead. Do not promote an unopened citation into verified evidence.
-4. Identify the gap with the greatest impact on the answer. Search or read again only if resolving that gap is likely to change the conclusion and fits the shared limits. Refinements for the same subquestion retain its existing operation counter and rewrite limit.
-5. For disputed or consequential conclusions, seek independent evidence and the strongest relevant counterexample. Trace shared provenance before counting multiple reports as corroboration. If sources disagree, compare dates, scope, methods, and definitions; do not silently average incompatible results or decide by source count.
-
-For comparisons, use common criteria and comparable versions, dates, workloads, units, and baselines. Distinguish advertised capability, measured results, author opinion, and your synthesis. For academic full-text work, retain and verify papers before reading under the shared paper-download rule; metadata discovery alone is not a literature full-text review.
-
-## Stop and deliver
-
-Stop when the user's important subquestions are supported at the required level, further searching is unlikely to change the answer, usable capabilities are exhausted, or a shared limit is reached. Do not claim an exhaustive search from a bounded sample. Report unresolved material gaps and limit-triggered partial coverage plainly; do not reset counters to finish a report.
-
-Lead with the answer or recommendation. Support consequential factual claims with nearby citations to inspected sources. Preserve native tool citations where available; otherwise use descriptive links to the verified public pages. Keep source facts, inference, and uncertainty clear without imposing a rigid report template. Include dates, tables, quotations, and methodology only where they help the user assess the result.
-
-Before delivery, check that each central claim is supported by the cited passage, the passage applies to the requested scope and time, and no download or partial extraction is described as a full review. Keep quotes concise and faithful. Retain disagreements that affect the decision. If only discovery was possible, deliver candidates and that limitation rather than a simulated researched conclusion.
-
-On follow-up, reuse the task, evidence, and provenance. Refresh only claims whose time sensitivity or changed scope warrants it. For continued research within the same task, carry forward budget counters and unresolved gaps; conversation turns do not create a new allowance.
+- **停止条件**：核心子问题已获充分支撑、继续检索难以改变结论、可用手段耗尽或触及预算上限时停止。不把有界抽样表述为“穷尽检索”，如实说明未解决缺口及因预算触发的部分覆盖。
+- **交付检查**：先给结论或建议，紧邻核心事实主张给出已核验来源链接，保持事实、推论与不确定性层次清晰（不套用僵化报告模板）。交付前确认每条核心主张均有已读原文支撑、时间与范围匹配，且未把未核验下载或部分抽取表述为完整综述；若仅完成了候选发现，直接交付候选列表并说明限制。
+- **后续追问**：复用已有证据与出处，仅刷新受时间变化或范围调整影响的主张；同一任务内的多轮追问继续沿用剩余预算与未解决缺口，对话轮次不刷新配额。

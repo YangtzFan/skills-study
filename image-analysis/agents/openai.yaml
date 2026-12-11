@@ -1,0 +1,3 @@
+interface:
+  display_name: "图像分析"
+  short_description: "使用本地 OCR、宿主视觉或授权中转服务解读独立图像、截图与图表证据"
