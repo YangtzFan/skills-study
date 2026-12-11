@@ -1,0 +1,3 @@
+interface:
+  display_name: "Edge 浏览器研究"
+  short_description: "操作授权本地 Edge 会话完成网站认证、学术数据库检索与论文下载核验"

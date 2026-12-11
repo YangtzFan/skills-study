@@ -1,0 +1,3 @@
+interface:
+  display_name: "批判性推理"
+  short_description: "核查前提、证据、逻辑、定量主张与方案取舍，按风险相称校准结论质量"

@@ -1,146 +1,43 @@
 ---
 name: edge-browser-research
-description: Operate an authorized local Microsoft Edge research session for website authentication, academic-database paper search, task-window restoration, and verified paper downloads.
+description: 操作经授权的本地 Microsoft Edge 研究会话，用于网站登录认证、学术数据库论文检索、任务窗口恢复以及可核验的论文下载。仅用于需认证或机构访问的本地 Edge 场景，公开网页检索无需本技能。
 ---
 
-# Edge Browser Research
+# Edge 浏览器研究（Edge Browser Research）
 
-Use the user's authorized local browser session for the requested sites. Establish connection, institutional access, download completion, and document readability as separate observations.
+使用用户授权的本地 Microsoft Edge 会话访问所请求站点，将“建立连接”“机构访问权限”“下载完成”与“文档可读性”作为四个独立观察项分别确认。
 
-## Contract and inputs
+## 契约与前置条件
 
-Accept the authorized sites/entry points, requested access test/search/download, and any existing task/session record. Return observed access, candidates, inspected page evidence, or verified files according to that operation. Existing task records are optional for a new request; file format verification and content readability remain separate observations.
+- **输入**：已授权站点/机构入口、请求操作（访问测试、检索或下载）、可选下载目录（`download_dir`）与既有会话记录路径（`session_file`）。本技能完全独立运行，新请求不要求既有任务 ID 或会话记录，在自身边界处即可结束。
+- **前提与边界**：要求本地具备可用 Microsoft Edge 及授权控制权限。优先复用宿主浏览器工具或已授权本地 Edge CDP 回环端点，不擅自安装组件。仅检查当前任务相关标签页，保留无关窗口与专用认证配置文件；端口可达不等于授权，不修改账号/代理设置或导出凭据，密码、MFA 与 CAPTCHA 均由用户在浏览器亲自完成。
+- **网络路径提醒**：远程网页读取服务不会继承本地浏览器 Cookie、校园网权限或本地代理/VPN 路由；Edge 可访问不代表命令行 HTTP 走同一路径。
 
-This workflow requires available Microsoft Edge and authorized browser control. Inspect only task-relevant pages, preserve unrelated windows, and retain the dedicated authenticated profile. A reachable endpoint alone is not authorization. Existing authorization carries forward; ask only for genuinely missing access or permissions.
+## 连接本地 Edge 与会话参考
 
-## Choose the access path
+- **区分两类状态**：全局专用研究配置文件跨任务保存登录状态与偏好；任务会话记录仅存安全恢复 URL 与进度。创建、恢复、保存检查点、关闭窗口及验收核查前，先阅读 [任务浏览器会话参考](references/task-sessions.md)。
+- **优先核实并复用回环端点**：仅连接本机回环端点（通常 `http://127.0.0.1:9222/json/version`）。复用前须结合已知授权启动信息或限定范围本地进程元数据确认实例与专用配置文件匹配（仅端口可达不足以证明）；匹配则直接连接，不重启 Edge 或替换配置。复用授权旧实例须如实报告；绝不附加未知实例、终止占端口进程、删配置锁或启动竞争实例。
+- **端点不可用时**：说明普通手动打开的 Edge 不可自动受控，按 [Edge 启动与配置参考](references/launch-edge.md) 在授权范围内启动或提供命令。即使用户称调试地址可开，Agent 仍须自行核验连通性；不得索要调试器 WebSocket URL 或认证数据。
 
-- Reuse existing task state and resolve retained records/downloads under the shared [storage contract](../research-browser/SKILL.md#work-directory-contract). External navigation and retrieval follow the [shared budget](../research-browser/SKILL.md#shared-external-call-budget). Read only applicable policy sections and continue the same task on a follow-up.
-- Inspect available browser tools and local runtimes. Reuse a usable browser tool or an existing Edge CDP endpoint before recommending MCP installation or new dependencies.
-- This workflow does not authorize unrelated tabs, account changes, proxy changes, credential export, or third-party uploads. The user enters passwords, MFA, and CAPTCHA directly in the browser. Continue after authentication is verified; do not request the same authorization again.
-- A remote reader does not inherit local browser cookies, campus network access, or v2rayN routing. Successful access in Edge does not establish that command-line HTTP traffic takes the same route.
+## 页面检查与检索
 
-## Separate the profile from task sessions
+按实际暴露的浏览器工具或本地 CDP schema 操作（原生工具优先，否则用 `Target.createTarget`、`Page.navigate`、`Runtime.evaluate`），不编造辅助命令，使用实时有效 target ID：
 
-The global profile below retains browser preferences and login state across projects. Task pages, search progress, and restoration instructions belong to `.agents-work/<task-id>/browser/session.json`, registered in that task's `index.md`. Never copy browser profiles, cookies, passwords, or Chromium `Sessions/` files into the task directory. Separate windows share authentication and storage; they do not isolate accounts.
+- 会触发新标签页或下载的授权点击设 `userGesture: true`，等待观察实际状态而非假设 `.click()` 成功。
+- 通过真实图书馆/机构入口导航，保留代理主机，不私自改写为直连出版商地址。
+- 抽取页面文本前先确认元素可见性：屏外 DOM 残留的 CAPTCHA 文本不代表仍处于拦截状态。
+- 区分机构名称标识与真实下载/全文权限；即使辅助标签页随后跳回登录页，报告失败前仍先检查下载目录。
+- 持久化出处仅记稳定公开文章 ID、DOI、标题或脱敏机构入口，绝不记签名链接、回调参数或认证令牌。
 
-Before creating, resuming, checkpointing, or closing task windows, read [task browser sessions](references/task-sessions.md). A new task gets a fresh blank window in the shared research profile. Continuing a task restores only that task's safe recorded pages, after checking for its already-open window. Do not infer the active task from whichever tabs happen to be open or from the last browser session.
+## 下载与核验
 
-## Connect to Edge
+1. **配置目录与精准触发**：下载前确认目标目录并通过浏览器工具或 CDP 设置路径（与他窗协调），点击真正可交互控件而非外层容器 `span`。
+2. **多维核验与格式保留**：结合下载事件/历史与实际落盘文件确认完成，核验非空及 PDF/CAJ/KDH 文件头签名（排除登录页或错误页）。多格式库优先下 PDF，无 PDF 时保留 CAJ/KDH 原格式（重命名不等于转换）。全文审阅前须先落盘核验全文；纯测试/元数据检索/纯下载如实报告，不宣称已读全文。
+3. **内置 PDF 预览**：检查 `iframe`/`embed` 源地址，用常规下载控件或在授权前提下同会话浏览器获取并先校验响应再落盘；绝不将需认证 URL 发给远程读取器或静默导出 Cookie 给独立 HTTP 客户端。
+4. **分库报告**：单篇下载成功不代表该库全部期刊/年份/学位论文/格式均有权限，下载校验通过也不代表内容已可读。
 
-Connect only to a loopback debugging endpoint and inspect only task-relevant tabs. Prefer a dedicated research profile; debugging gives control of the connected browser. If the user already enabled debugging, inspect the endpoint and relevant page first. Do not restart Edge or replace its profile unnecessarily.
+## 单次操作预算、停止条件与输出
 
-Use a persistent dedicated research profile, independent of the current project or working directory:
-
-- Windows: `%LOCALAPPDATA%\CodexBrowser\EdgeResearch`. Resolve `LocalApplicationData` from the operating system; do not hard-code a username.
-- Linux: `${XDG_CONFIG_HOME:-$HOME/.config}/codex-browser/edge-research`. Honor `XDG_CONFIG_HOME` only when it is an absolute path; otherwise use `$HOME/.config`. Resolve paths on the machine running the browser, including when the agent runs in WSL or a container. A Windows Edge instance uses the Windows profile path, not a Linux path.
-
-Resolve the profile for the browser's OS user, not a different sandbox/container account. If the browser host/user cannot be established, diagnose that mismatch instead of creating another profile under the agent's home or workspace.
-
-Reuse the selected directory when it exists and create it only when absent. Never use a project-local `.agents-edge-session`, a temporary directory, or the user's ordinary Edge profile for a new research session. These paths are local to each OS/user; do not share one live profile between Windows and Linux or assume credentials can be transferred between them.
-
-First check the existing loopback CDP endpoint (normally `http://127.0.0.1:9222/json/version`). If it is usable and authorized for the task, connect to it without restarting Edge or migrating its active profile, then select or create the current task's window using the session rules above. Reusing a browser process does not assign its existing pages to the current task. If the fixed profile is already in use but no usable endpoint is available, diagnose that instance; do not launch competing instances with the same profile or remove profile locks. Do not forcibly migrate an existing legacy profile.
-
-Before controlling an existing endpoint, verify its browser instance and profile using known authorized launch information or scoped local process metadata. A reachable port or a successful `/json/version` response alone does not prove it uses the expected profile. If an explicitly authorized legacy instance is reused, report that exception rather than claiming the fixed profile was selected. Do not attach to an unknown instance or stop the process occupying the port; diagnose the mismatch and preserve the authorized instance.
-
-If debugging is unavailable, explain that an ordinary running Edge window cannot automatically be controlled just because the user can browse the site. Within the user's authorization, launch a dedicated research window, or provide the appropriate command below when manual launch is needed. Check the endpoint first as above; the executable path must exist.
-
-Windows (PowerShell):
-
-```powershell
-$edgePath = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-if (-not (Test-Path -LiteralPath $edgePath)) {
-    $edgePath = 'C:\Program Files\Microsoft\Edge\Application\msedge.exe'
-}
-if (-not (Test-Path -LiteralPath $edgePath)) {
-    throw 'Edge executable not found; locate the installed application first.'
-}
-$edgeLocalData = [Environment]::GetFolderPath('LocalApplicationData')
-if ([string]::IsNullOrWhiteSpace($edgeLocalData)) {
-    throw 'LocalApplicationData could not be resolved; do not fall back to a project or temporary directory.'
-}
-$edgeProfilePath = Join-Path $edgeLocalData 'CodexBrowser\EdgeResearch'
-if (-not (Test-Path -LiteralPath $edgeProfilePath)) {
-    New-Item -ItemType Directory -Path $edgeProfilePath -Force | Out-Null
-}
-if (-not (Test-Path -LiteralPath $edgeProfilePath -PathType Container)) {
-    throw 'The research profile path exists but is not a directory.'
-}
-& $edgePath --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 --user-data-dir="$edgeProfilePath" --new-window 'about:blank'
-```
-
-Linux (Bash, in the user's graphical desktop session):
-
-```bash
-(
-    set -eu
-    edge_path=''
-    for edge_candidate in microsoft-edge microsoft-edge-stable microsoft-edge-beta microsoft-edge-dev; do
-        if command -v "$edge_candidate" >/dev/null 2>&1; then
-            edge_path=$(command -v "$edge_candidate")
-            break
-        fi
-    done
-    if [ -z "$edge_path" ]; then
-        printf '%s\n' 'Edge executable not found; locate the installed application first.' >&2
-        exit 1
-    fi
-    case "${XDG_CONFIG_HOME:-}" in
-        /*) edge_config_root=$XDG_CONFIG_HOME ;;
-        *) edge_config_root="${HOME:?HOME must be set}/.config" ;;
-    esac
-    case "$edge_config_root" in
-        /*) ;;
-        *) printf '%s\n' 'The profile root must be an absolute path.' >&2; exit 1 ;;
-    esac
-    edge_profile_path="$edge_config_root/codex-browser/edge-research"
-    if [ ! -d "$edge_profile_path" ]; then
-        (umask 077; mkdir -p -- "$edge_profile_path")
-    fi
-    "$edge_path" --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 \
-        --user-data-dir="$edge_profile_path" --new-window 'about:blank'
-)
-```
-
-On Linux, use an available graphical session for manual authentication. If none is available, report that limitation or connect to an already authorized reachable loopback session; do not silently switch to headless mode or add `--no-sandbox`.
-
-Do not pass `--restore-last-session`. For the dedicated research profile, check Edge's own startup setting when establishing this workflow; configure it through the normal settings interface to open a new tab rather than resume the previous session. Do not change the ordinary Edge profile or edit live preference/session databases. Explicit `about:blank` and `--new-window` arguments alone do not prove that startup settings, policy, or crash recovery cannot reopen old pages. Verify the actual windows after launch; follow the task-session reference if old pages reappear.
-
-The dedicated profile does not inherit the user's ordinary Edge login state. Reusing it preserves saved browser state, but sites can expire authentication; verify access and let the user complete login, MFA, or CAPTCHA when required. Keep profiles outside research artifacts; never copy their cookies or credentials into `.agents-work/`. Have the user open the library/database entry point and complete authentication in this window when needed. Retain the profile across tasks and browser restarts; do not delete or reset it as task cleanup.
-
-The user may verify that `http://127.0.0.1:9222/json/version` opens. The agent should verify the endpoint independently; a user's confirmation alone is not proof that the current tool can connect. Do not ask the user to paste the debugger's WebSocket URL or authentication data into chat.
-
-## Inspect and research
-
-Use the browser tools exposed by the host or available local CDP capabilities; this skill has no bundled browser helper. Inspect the actual tool/protocol schema and use current target IDs from the live session.
-
-- Use a native browser tool for navigation, form filling, search submission, and rendered controls when available. Otherwise use local CDP `Target.createTarget`, `Page.navigate`, and `Runtime.evaluate` within the user's authorized task. For approved clicks that open a tab or download, set `userGesture: true`. Wait for the resulting state rather than assuming `.click()` succeeded.
-- Do not invent helper subcommands or assume a general search/form API exists. Use an available CDP/browser capability or state the missing capability precisely.
-- Navigate through the actual library entry point, preserving the resulting session and proxy host. Do not substitute an unproxied publisher address when the authorized page uses a library proxy.
-- Before using extracted text, check visibility. A CAPTCHA transcript can remain in an off-screen DOM after verification; `innerText` or a nonzero element rectangle alone does not prove the challenge is active. Check its displayed position and the actual blocking page state.
-- Distinguish institutional access from personal-account login. Labels such as an institution name or “Access provided by” support session recognition, but actual article/download access still requires testing. A download can complete even if an auxiliary tab subsequently displays a login page; check completed files before reporting failure.
-- Avoid logging signed links, return URLs, or opaque authentication parameters. Use a stable public article ID, DOI, title, or sanitized institution entry as durable provenance.
-
-## Download and verify
-
-Before triggering a download, create the active task's `downloads/` directory and configure that destination through an available browser tool or a supported CDP download-setting command. Coordinate browser-wide settings with other task windows. Choose the actual clickable control, rather than a containing span, and observe its resulting navigation or download state before retrying.
-
-Verify completion through available download events/history and the actual saved file; report a limitation if completion cannot be established. Check that the file is nonempty and matches the expected format rather than a login/error page; record its path, size or hash, and sanitized source in the task index. When CNKI or another database offers multiple full-text formats, prefer PDF; retain CAJ/KDH only when PDF is unavailable. Preserve the actual format, checking PDF or CAJ/KDH signatures as applicable; a renamed extension does not convert a file or prove parser support. Retain the same task ID and shared budget.
-
-Full-text review follows the shared [retained-source rule](../research-browser/SKILL.md#work-directory-contract). For access tests, metadata discovery, and download-only requests, report the corresponding observed result without claiming a full-text review.
-
-- If the publisher opens a PDF preview rather than downloading, inspect the preview's iframe/embed source. Use the normal download control, or a same-session browser retrieval when the user authorized the file. Validate the response before writing; do not send its authenticated URL to a remote reader or silently export browser cookies into a separate HTTP client.
-- Report per-database results separately. One successful article does not prove access to every journal, year, degree thesis, or file format. Download verification does not establish document readability.
-
-## Stop conditions and output
-
-- Follow the shared external-call and spending budget. Local DOM checks consume no external attempts; navigation and file retrieval do. Do not blindly repeat a click when a login page, preview, challenge, cancellation, or timeout explains the missing download. If a download is still pending, use an observable completion event or bounded wait instead of starting a duplicate.
-- Authentication failures require a changed/verified session before retrying. Let the user complete challenges; do not automate CAPTCHA solving or bypass subscription restrictions.
-- Return sanitized results appropriate to the task: discovery candidates (title, stable URL/ID, relevance); page evidence (URL, exact passages and anchors, observed access/coverage); or downloads (saved path, source ID/URL, completion, size/hash, format checks). Do not invent HTTP status or extraction results. Return actual results and remaining limitations in the user's language.
-- Checkpoint the current task's safe pages and progress before an authorized close. Close only its verified owned targets/windows and retain the persistent global profile. Do not use browser-wide `Browser.close`, terminate all Edge processes, or close another task's window as routine cleanup; those actions require an explicit user request covering them.
-
-## Validation
-
-Validate modified automation with relevant checks for the actual browser tool or CDP implementation; live site tests require the task's authorization and budget. A tested article verifies only that session, article, and file format, not every database entitlement or parser.
-
-For task-session changes, also use the acceptance checks in the task-session reference. Report profile reuse, task-page restoration, and current site authentication as separate results; restored tabs or an existing Cookie database do not establish a valid login.
+- **默认预算**：外部页面导航、检索与文件获取计入尝试，本地 DOM/CDP 检查不计数。独立运行时单次逻辑操作默认最多 **3 次外部尝试**，常规页面超时 **30 秒**、文件下载 **120 秒**；若处于编排任务则同时遵守上层传入的任务级总预算。
+- **停止条件**：登录页、预览、人机验证、取消或超时已解释下载缺失时停止重复点击；下载进行中做有界等待而非重触发。认证失败须待用户更新认证并核验后再试，严禁自动化破解验证码或绕过订阅。
+- **按操作返回脱敏结果**：检索候选（标题、稳定 URL/ID、相关性）；页面证据（脱敏 URL、精确原文与锚点、观察到的访问与覆盖状态）；下载结果（保存路径、脱敏来源、完成状态、大小/哈希、真实格式核验）。窗口关闭前按 [任务浏览器会话参考](references/task-sessions.md) 保存检查点并执行安全清理与三项独立报告。
