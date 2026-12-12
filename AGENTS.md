@@ -16,6 +16,7 @@
 | 对独立图像、截图、图表或扫描图执行 OCR 与视觉解读 | [image-analysis](image-analysis/SKILL.md) |
 | 编写、续写或润色直观型中文理工科学习笔记与讲义 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) |
 | 将 Markdown 转为新 `.docx` 或按模板样式写入现有 Word 文档 | [word-write](word-write/SKILL.md) |
+| 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`） | [powerpoint-write](powerpoint-write/SKILL.md) |
 | 组合多项研究能力、跨来源综合、查项目背景或维护知识库 | [research-coordinator](research-coordinator/SKILL.md) |
 | 代码/配置/提示词/技能审阅编辑、稳定知识解释、证据充分的追问 | 直接执行，不启动研究流程 |
 | 宿主专用操作（进程管理、技能安装、官方文档、图像生成等） | 对应宿主技能（可用时） |

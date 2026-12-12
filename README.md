@@ -1,6 +1,6 @@
 # skills-study
 
-用于研究、证据处理、学习笔记编写与 Word 文档输出的 Agent Skills。整套技能（含 [AGENTS.md](AGENTS.md)、各 `SKILL.md` 与 `references/*.md`）统一采用中文编写，便于直接阅读与维护。
+用于研究、证据处理、学习笔记编写及 Word 和 PowerPoint 输出的 Agent Skills。整套技能（含 [AGENTS.md](AGENTS.md)、各 `SKILL.md` 与 `references/*.md`）统一采用中文编写，便于直接阅读与维护。
 
 除研究协调器 `research-coordinator` 外，**每个工作技能均完全自包含，可脱离其他技能独立运行**；跨技能路由与多能力研究编排统一收口在 [AGENTS.md](AGENTS.md) 与 [research-coordinator](research-coordinator/SKILL.md) 中。
 
@@ -16,6 +16,7 @@
 | [image-analysis](image-analysis/SKILL.md) | 对图像、截图、图表与扫描图执行本地 OCR、宿主视觉或授权中转分析 |
 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) | 编写、续写或润色循序递进、侧重直观理解的中文理工科学习笔记与讲义 |
 | [word-write](word-write/SKILL.md) | 将 Markdown 转换为新 Word 文档（`.docx`）或按模板样式写入现有 Word 文档 |
+| [powerpoint-write](powerpoint-write/SKILL.md) | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`），保留原著引文、数据与配图 |
 
 职责切分说明：本地文档格式抽取归 `document-ingest`（扫描 PDF 可用本地 OCR），独立图像文件（PNG/JPEG/截图/图表）的 OCR 与视觉解读统一归 `image-analysis`。
 
