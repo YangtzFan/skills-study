@@ -8,7 +8,6 @@
 
 | 技能 | 定位与主要用途 |
 | --- | --- |
-| [critical-reasoning](critical-reasoning/SKILL.md) | 独立核查前提、证据、逻辑、数值与方案取舍，校准回答质量 |
 | [research-coordinator](research-coordinator/SKILL.md) | **研究协调器**：编排多能力研究、跨来源综合、任务级目录与预算及项目知识库维护 |
 | [web-research](web-research/SKILL.md) | 公开网页检索、页面阅读、公开浏览器交互、公开下载与迭代网页研究 |
 | [edge-browser-research](edge-browser-research/SKILL.md) | 本地授权 Edge 登录认证、学术数据库论文检索、任务窗口恢复与下载核验 |

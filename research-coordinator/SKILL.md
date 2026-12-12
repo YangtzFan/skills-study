@@ -24,8 +24,6 @@ description: 协调多项研究能力、跨来源证据综合、任务级目录�
 | [document-qa](../document-qa/SKILL.md) | 基于可读文档文本或抽取工件检索作答、核对引文与覆盖度 | 有据支撑的文档回答 |
 | [image-analysis](../image-analysis/SKILL.md) | 独立图像或文档/网页漏抽图表的 OCR 与视觉解读 | 视觉回答或分通道证据 |
 
-推理质量按 [AGENTS.md](../AGENTS.md) 结合 [critical-reasoning](../critical-reasoning/SKILL.md) 核查，不另建推理流程。
-
 ## 调度规则与交接
 
 - **最小组合与下发参数**：按缺失证据选用最小能力组合，直接复用已有有效文本、抽取、页面证据或下载文件。调度工作技能时按需下发任务级输出目录与剩余共享预算（覆盖其局部默认值），不要求通用 JSON 包装器或强制中间文件。
