@@ -28,15 +28,36 @@
 
 ## 安装与启用
 
-将技能目录放入宿主支持的位置，或作为项目子模块按宿主文档注册；不要覆盖已有技能目录。全局或项目指令可使用以下入口（替换为实际路径）：
+以下步骤适用于 Windows 和 Linux，统一使用 SSH 协议。请先安装 Git 和 SSH 客户端，并为 GitHub 账号配置 SSH 公钥。以 Codex 为例，常见的技能目录如下（将 `<用户名>` 替换为实际用户名）：
+
+| 系统 | 技能目录示例 |
+| --- | --- |
+| Windows | `C:/Users/<用户名>/.codex/skills` |
+| Linux | `/home/<用户名>/.codex/skills` |
+
+如果目录不存在，先创建它。在该目录中打开终端，备份已有的自定义技能，然后按目录状态选择一种安装方式：
+
+- **空目录**：直接执行 `git clone git@github.com:YangtzFan/skills-study.git`。
+- **已有内容**：如果目录中已有 `.system/` 或其他技能，无法直接克隆到该目录，此时执行以下 Git 命令：
+
+```bash
+git init
+git remote add origin git@github.com:YangtzFan/skills-study.git
+git fetch origin
+git switch --no-overwrite-ignore -c main --track origin/main
+```
+
+Git 在原目录初始化并检出仓库文件，保留 `.system/` 等不冲突的本地内容；若检出会覆盖未跟踪文件（包括被忽略的文件），`--no-overwrite-ignore` 会让 Git 停止操作。
+
+安装完成后，在宿主的全局或项目级指令中加入以下内容，将两处 `<pack-root>` 替换为技能仓库的实际绝对路径，即包含本仓库 `AGENTS.md` 的目录：
 
 ```markdown
 Before handling a request, read and follow <pack-root>/AGENTS.md.
-Resolve relative paths in that file against <pack-root>/.
+Resolve skill and reference paths in that file against <pack-root>/.
 Reuse loaded instructions until they change.
 ```
 
-启用后检查宿主实际列出的技能与加载诊断。仓库内相对链接均以所在文件目录为基准解析，迁移目录位置无需改写。宿主自带的工具、安装或官方文档技能保留各自协议，不属于本仓库。
+配置完成后，检查宿主列出的技能和加载诊断，确认能找到 `word-write`、`powerpoint-write` 等技能。仓库内部链接相对于所在文件解析；迁移仓库时只需更新上述入口路径。宿主内置技能仍由宿主管理。
 
 ## 使用示例
 
