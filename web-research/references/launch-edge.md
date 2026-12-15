@@ -1,8 +1,45 @@
 # Edge 启动与专用研究配置文件参考
 
-仅当本地回环 CDP 调试端点（通常为 `http://127.0.0.1:9222/json/version`）不可用，需要启动或核验专用 Microsoft Edge 研究窗口时阅读本文件。
+仅手动浏览时，按系统默认方式启动 Edge。以下规则用于授权的自动化任务。
 
-## 专用研究配置文件路径
+## 配置复用
+
+- 公开浏览使用固定的独立目录，Linux 为 `${XDG_CONFIG_HOME:-$HOME/.config}/codex-browser/edge-public`，Windows 为 `%LOCALAPPDATA%\CodexBrowser\EdgePublic`。使用支持持久化配置的浏览器工具，跨任务保留该目录。下方认证研究的启动命令仅用于认证任务。
+- 首次启动和再次启动时可在 Edge 的 `edge://version` 查看“个人资料路径”，核对实际路径和配置子目录是否一致。若原先使用过的路径缺失，先核对主机、系统用户及配置根目录，不自动另建临时配置。
+- 任务结束只清理本次临时资源，不删除持久化配置。
+
+## Windows 日常启动与公开浏览
+
+在实际运行 Edge 的 Windows 用户下执行 PowerShell。通过 WSL 调用 Windows Edge 时，在 Windows 端解析安装路径和配置目录，传入 Windows 绝对路径。若 Edge 本身运行在 Linux 中，使用下方 Linux 规则。
+
+先定位 Edge，兼容系统安装和按用户安装。
+
+```powershell
+$edgeLocalData = [Environment]::GetFolderPath('LocalApplicationData')
+if ([string]::IsNullOrWhiteSpace($edgeLocalData)) {
+    throw 'Windows LocalApplicationData is unavailable.'
+}
+$edgePath = @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $edgeLocalData) |
+    Where-Object { $_ } |
+    ForEach-Object { Join-Path $_ 'Microsoft\Edge\Application\msedge.exe' } |
+    Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+    Select-Object -First 1
+if (-not $edgePath) {
+    throw 'Microsoft Edge was not found in the standard installation directories.'
+}
+```
+
+按任务选择一种启动方式。
+
+- **日常浏览**。运行 `& $edgePath --new-window 'about:blank'`，由 Edge 选择已有的日常个人资料。若有多个个人资料，使用头像菜单选定。启动后可在 `edge://version` 核对实际路径。
+- **公开浏览**。将下方固定目录传给支持持久化配置的工具。手动核验该目录时可执行以下命令。首次启动后正常关闭此专用窗口，再以相同方式启动，核对两次个人资料路径和偏好是否一致。
+
+```powershell
+$publicRoot = Join-Path $edgeLocalData 'CodexBrowser\EdgePublic'
+& $edgePath "--user-data-dir=$publicRoot" --new-window 'about:blank'
+```
+
+## 认证研究专用配置文件路径
 
 使用独立于当前项目、工作目录及用户日常 Edge 的持久化专用研究配置文件（跨任务、跨浏览器重启保留，绝不作为任务清理删除）：
 
@@ -13,23 +50,24 @@
 - 必须在**运行浏览器的主机与操作系统用户**下解析路径。若 Agent 运行在 WSL 或容器中而 Edge 运行在 Windows 宿主机，必须使用 Windows 配置文件路径而非 Linux 路径。若无法确定浏览器所在主机或用户，先诊断不匹配问题，不得在 Agent 主目录或项目工作区另建配置。
 - 目录存在时直接复用，仅缺失时创建；绝不为新会话使用项目内 `.agents-edge-session`、临时目录或用户日常 Edge 配置。不在 Windows 与 Linux 间共享同一活动配置目录，也不假设凭据可跨系统迁移。
 
-## 启动命令
+## 认证研究启动命令
 
 执行前先核实调试端点确实不可用，并确认 Edge 可执行文件存在。
 
 ### Windows（PowerShell）
 
 ```powershell
-$edgePath = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-if (-not (Test-Path -LiteralPath $edgePath)) {
-    $edgePath = 'C:\Program Files\Microsoft\Edge\Application\msedge.exe'
-}
-if (-not (Test-Path -LiteralPath $edgePath)) {
-    throw 'Edge executable not found; locate the installed application first.'
-}
 $edgeLocalData = [Environment]::GetFolderPath('LocalApplicationData')
 if ([string]::IsNullOrWhiteSpace($edgeLocalData)) {
-    throw 'LocalApplicationData could not be resolved; do not fall back to a project or temporary directory.'
+    throw 'Windows LocalApplicationData is unavailable.'
+}
+$edgePath = @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $edgeLocalData) |
+    Where-Object { $_ } |
+    ForEach-Object { Join-Path $_ 'Microsoft\Edge\Application\msedge.exe' } |
+    Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+    Select-Object -First 1
+if (-not $edgePath) {
+    throw 'Microsoft Edge was not found in the standard installation directories.'
 }
 $edgeProfilePath = Join-Path $edgeLocalData 'CodexBrowser\EdgeResearch'
 if (-not (Test-Path -LiteralPath $edgeProfilePath)) {

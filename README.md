@@ -8,9 +8,8 @@
 
 | 技能 | 定位与主要用途 |
 | --- | --- |
-| [research-coordinator](research-coordinator/SKILL.md) | **研究协调器**：编排多能力研究、跨来源综合、任务级目录与预算及项目知识库维护 |
-| [web-research](web-research/SKILL.md) | 公开网页检索、页面阅读、公开浏览器交互、公开下载与迭代网页研究 |
-| [edge-browser-research](edge-browser-research/SKILL.md) | 本地授权 Edge 登录认证、学术数据库论文检索、任务窗口恢复与下载核验 |
+| [research-coordinator](research-coordinator/SKILL.md) | 组合多项研究能力，管理任务目录、共享预算与项目知识库 |
+| [web-research](web-research/SKILL.md) | 网页搜索、阅读与多网页核验，支持授权 Edge 访问、学术库检索与下载 |
 | [document-ingest](document-ingest/SKILL.md) | 抽取本地文档（PDF、DOCX、表格、演示稿等）的文本、结构、锚点与覆盖限制 |
 | [document-qa](document-qa/SKILL.md) | 基于可读文档文本或抽取结果检索作答、核对引文与覆盖度 |
 | [image-analysis](image-analysis/SKILL.md) | 对图像、截图、图表与扫描图执行本地 OCR、宿主视觉或授权中转分析 |
@@ -24,7 +23,7 @@
 
 - **[AGENTS.md](AGENTS.md)** 由顶层代理在请求入口加载，负责全局约束与技能路由。
 - **[research-coordinator](research-coordinator/SKILL.md)** 负责研究编排，可按需访问所有可用工作技能并分配输出目录和预算，不回读顶层指令。其他技能只使用自身资源、授权工具和任务输入，不能访问任何其他技能，包括协调器。
-- 单个工作技能被直接调用时，依据自身的默认约束与用户指定路径独立完成操作，不要求预先存在任务目录、任务 ID 或其他技能的产出。
+- 各工作技能均可直接调用，无需预先启动协调器或创建任务 ID。比较多个网页时直接使用 `web-research`，需要浏览器时由它切换到授权 Edge。
 
 ## 安装与启用
 
@@ -95,8 +94,7 @@ Reuse loaded instructions until they change.
 
 各技能自带的内部参考文档（非独立注册技能）：
 - `research-coordinator`：[任务目录与共享预算参考](research-coordinator/references/workspace-and-budget.md)、[项目知识库参考](research-coordinator/references/knowledge-base.md)
-- `web-research`：[检索指南](web-research/references/search.md)、[阅读指南](web-research/references/reading.md)、[公开浏览器指南](web-research/references/public-browser.md)、[迭代网页研究指南](web-research/references/research.md)
-- `edge-browser-research`：[Edge 启动与配置参考](edge-browser-research/references/launch-edge.md)、[任务浏览器会话参考](edge-browser-research/references/task-sessions.md)
+- `web-research`：[检索与阅读策略](web-research/references/search.md)、[Edge 浏览与下载](web-research/references/edge.md)、[Edge 启动与配置](web-research/references/launch-edge.md)、[任务浏览器会话](web-research/references/task-sessions.md)
 
 ## 维护与验证
 

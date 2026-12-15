@@ -12,7 +12,7 @@
   - `documents/<doc_id>/`：持久化文档抽取工件（`content.md`、`chunks.md`、`metadata.md`）
   - `images/<image-id>/`：持久化图像分析记录（`analysis.md`）
   - `search/`、`web/`：需落盘的检索记录与网页证据 Markdown
-  - `browser/session.json`：需认证浏览器任务的整理后会话记录（字段与生命周期见 [任务浏览器会话参考](../../edge-browser-research/references/task-sessions.md)）
+  - `browser/session.json`：需认证浏览器任务的整理后会话记录（字段与生命周期见 [任务浏览器会话参考](../../web-research/references/task-sessions.md)）
 - **按需创建与格式约定**：仅在实际落盘时创建对应子目录。研究笔记、证据、元数据与索引统一使用 UTF-8 Markdown；`downloads/`、`intermediates/` 与 `browser/session.json` 为明确的非 Markdown 例外。若调用方指定了独立输出目录，则直接写入该目录并返回真实路径，不额外创建平行的默认任务目录树。
 - **只读与论文保留源文规则**：用户提供的原始文件保持原路径只读。外部论文全文审阅前，必须先在 `downloads/` 中保存并核验经授权的全文源文件（优先 PDF；不可用时保留允许获取的真实格式，如去认证标记的独立 HTML），确认非空且格式真实（重命名 CAJ/KDH 不等于转换）；无法落盘核验全文时，结论须限定在元数据或摘要范围内。用户已提供的本地论文无需重复下载。
 - **临时文件与脱敏**：仅在工具强依赖时使用系统临时目录，保留文件须移入 `downloads/`，处理成功后清理一次性临时副本（绝不误删原文件或用户交付物）。绝不得持久化凭据、Cookie、签名链接、回调参数、原始 API/调试转储或浏览器配置文件；脱敏须覆盖路径、fragment 与查询参数。私密研究工件不得随代码或技能变更提交发布。

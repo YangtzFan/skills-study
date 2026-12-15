@@ -5,23 +5,22 @@
 ## 激活与路由
 
 1. **显式指定直达**：用户点名某技能时直接独立运行，无需前置路由或研究任务 ID；涉及文件生成或复杂研究时，仍须遵守下方的全局工作目录规范。
-2. **按操作意图路由**：未指定技能时按核心操作选择入口；仅在需要组合多项研究能力、跨来源综合或查询/维护项目知识库时加载 [research-coordinator](research-coordinator/SKILL.md)。
+2. **按操作意图路由**：单个工作技能能完成的请求直接调用该技能。纯网页检索、多网页对比与核验由 `web-research` 独立完成。仅在需要组合多项研究能力或查询、维护项目知识库时加载 [research-coordinator](research-coordinator/SKILL.md)。
 
 | 请求操作 | 入口技能 |
 | --- | --- |
-| 公开检索、读公开网页、公开下载或公开网页研究 | [web-research](web-research/SKILL.md) |
-| 在授权本地 Edge 会话中登录认证、查学术库或下载论文 | [edge-browser-research](edge-browser-research/SKILL.md) |
+| 网页搜索、阅读、多网页核验、文件下载或授权 Edge 机构访问 | [web-research](web-research/SKILL.md) |
 | 抽取本地文档（PDF、DOCX、表格、演示稿、纯文本等）为文本与结构 | [document-ingest](document-ingest/SKILL.md) |
 | 基于可读文档文本或既有抽取工件作答并核对引文 | [document-qa](document-qa/SKILL.md) |
 | 对独立图像、截图、图表或扫描图执行 OCR 与视觉解读 | [image-analysis](image-analysis/SKILL.md) |
 | 编写、续写或润色直观型中文理工科学习笔记与讲义 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) |
 | 将 Markdown 按指定排版格式写入 Word 文档 | [word-write](word-write/SKILL.md) |
 | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`） | [powerpoint-write](powerpoint-write/SKILL.md) |
-| 组合多项研究能力、跨来源综合、查项目背景或维护知识库 | [research-coordinator](research-coordinator/SKILL.md) |
+| 组合多项研究能力、查项目背景或维护项目知识库 | [research-coordinator](research-coordinator/SKILL.md) |
 | 代码/配置/提示词/技能审阅编辑、稳定知识解释、证据充分的追问 | 直接执行，不启动研究流程 |
 | 宿主专用操作（进程管理、技能安装、官方文档、图像生成等） | 对应宿主技能（可用时） |
 
-- **路由判别**：按操作而非扩展名、URL 或浏览器品牌路由；仅在缺少可读文本时抽取文档。公开浏览可用任意可用浏览器，机构认证必须用授权本地 Edge；公开 CAPTCHA 不授权登录，公开检索不能替代机构访问测试。宿主自带技能保留各自协议，不以通用搜索替代官方文档，不将生成素材当研究证据。
+- 按请求操作选择入口。已有可读文本时直接复用。公开搜索不授权登录。宿主自带技能保留各自协议，不以通用搜索替代官方文档，不将生成素材当研究证据。
 
 ## 调度集中与独立执行
 
