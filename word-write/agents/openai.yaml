@@ -1,3 +1,3 @@
 interface:
-  display_name: "Word 文档写入"
-  short_description: "将 Markdown 语义转换为新 Word 文档或按模板样式写入现有文档"
+  display_name: "Markdown 写入 Word 文档"
+  short_description: "将 Markdown 按指定排版格式写入 Word 文档"

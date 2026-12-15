@@ -15,14 +15,14 @@
 | [document-qa](document-qa/SKILL.md) | 基于可读文档文本或抽取结果检索作答、核对引文与覆盖度 |
 | [image-analysis](image-analysis/SKILL.md) | 对图像、截图、图表与扫描图执行本地 OCR、宿主视觉或授权中转分析 |
 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) | 编写、续写或润色循序递进、侧重直观理解的中文理工科学习笔记与讲义 |
-| [word-write](word-write/SKILL.md) | 将 Markdown 转换为新 Word 文档（`.docx`）或按模板样式写入现有 Word 文档 |
+| [word-write](word-write/SKILL.md) | 将 Markdown 按指定排版格式写入 Word 文档（`.docx`） |
 | [powerpoint-write](powerpoint-write/SKILL.md) | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`），保留原著引文、数据与配图 |
 
 职责切分说明：本地文档格式抽取归 `document-ingest`（扫描 PDF 可用本地 OCR），独立图像文件（PNG/JPEG/截图/图表）的 OCR 与视觉解读统一归 `image-analysis`。
 
 ## 顶层指令与调度分层
 
-- **[AGENTS.md](AGENTS.md)** 由顶层代理在请求入口加载，负责全局约束、路由和非研究组合。例如写笔记并导出 Word 时，顶层代理先接收笔记，再独立调用写入技能，不让两个技能互调。
+- **[AGENTS.md](AGENTS.md)** 由顶层代理在请求入口加载，负责全局约束与技能路由。
 - **[research-coordinator](research-coordinator/SKILL.md)** 负责研究编排，可按需访问所有可用工作技能并分配输出目录和预算，不回读顶层指令。其他技能只使用自身资源、授权工具和任务输入，不能访问任何其他技能，包括协调器。
 - 单个工作技能被直接调用时，依据自身的默认约束与用户指定路径独立完成操作，不要求预先存在任务目录、任务 ID 或其他技能的产出。
 
@@ -70,12 +70,7 @@ Reuse loaded instructions until they change.
 ```
 
 ```text
-使用 word-write，将 method.md 的 Markdown 内容转换并写入现有报告的“研究方法”章节，沿用模板样式，另存为报告_更新版.docx。
-```
-
-```text
-续写这份中文线性代数笔记，沿用已有符号，用简单算例解释投影，
-将重要补充放入 [!TIP]，并按模板输出为讲义.docx。
+使用 word-write，按模板.docx 的排版格式将报告.md 写入报告.docx。
 ```
 
 ## 研究工件与参考导航
@@ -102,7 +97,6 @@ Reuse loaded instructions until they change.
 - `research-coordinator`：[任务目录与共享预算参考](research-coordinator/references/workspace-and-budget.md)、[项目知识库参考](research-coordinator/references/knowledge-base.md)
 - `web-research`：[检索指南](web-research/references/search.md)、[阅读指南](web-research/references/reading.md)、[公开浏览器指南](web-research/references/public-browser.md)、[迭代网页研究指南](web-research/references/research.md)
 - `edge-browser-research`：[Edge 启动与配置参考](edge-browser-research/references/launch-edge.md)、[任务浏览器会话参考](edge-browser-research/references/task-sessions.md)
-- `word-write`：[DOCX 编辑实践参考](word-write/references/docx-editing.md)、[Markdown 转 Word 参考](word-write/references/markdown-to-word.md)
 
 ## 维护与验证
 

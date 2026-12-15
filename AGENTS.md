@@ -15,14 +15,13 @@
 | 基于可读文档文本或既有抽取工件作答并核对引文 | [document-qa](document-qa/SKILL.md) |
 | 对独立图像、截图、图表或扫描图执行 OCR 与视觉解读 | [image-analysis](image-analysis/SKILL.md) |
 | 编写、续写或润色直观型中文理工科学习笔记与讲义 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) |
-| 将 Markdown 转为新 `.docx` 或按模板样式写入现有 Word 文档 | [word-write](word-write/SKILL.md) |
+| 将 Markdown 按指定排版格式写入 Word 文档 | [word-write](word-write/SKILL.md) |
 | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`） | [powerpoint-write](powerpoint-write/SKILL.md) |
 | 组合多项研究能力、跨来源综合、查项目背景或维护知识库 | [research-coordinator](research-coordinator/SKILL.md) |
 | 代码/配置/提示词/技能审阅编辑、稳定知识解释、证据充分的追问 | 直接执行，不启动研究流程 |
 | 宿主专用操作（进程管理、技能安装、官方文档、图像生成等） | 对应宿主技能（可用时） |
 
 - **路由判别**：按操作而非扩展名、URL 或浏览器品牌路由；仅在缺少可读文本时抽取文档。公开浏览可用任意可用浏览器，机构认证必须用授权本地 Edge；公开 CAPTCHA 不授权登录，公开检索不能替代机构访问测试。宿主自带技能保留各自协议，不以通用搜索替代官方文档，不将生成素材当研究证据。
-- **非研究组合**：中文理工科笔记写作/续写与 Word 导出同时请求时，由顶层代理先调用 `intuitive-study-notes` 并接收 Markdown、引用和资源基路径，再连同模板与目标独立调用 `word-write`。仅转换已有 Markdown 时直接调用 `word-write`。两种情况均无需研究协调器，工作技能之间不直接交接。
 
 ## 调度集中与独立执行
 
