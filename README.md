@@ -13,7 +13,7 @@
 | [document-ingest](document-ingest/SKILL.md) | 抽取本地文档（PDF、DOCX、表格、演示稿等）的文本、结构、锚点与覆盖限制 |
 | [document-qa](document-qa/SKILL.md) | 基于可读文档文本或抽取结果检索作答、核对引文与覆盖度 |
 | [image-analysis](image-analysis/SKILL.md) | 对图像、截图、图表与扫描图执行本地 OCR、宿主视觉或授权中转分析 |
-| [intuitive-study-notes](intuitive-study-notes/SKILL.md) | 编写、续写或润色循序递进、侧重直观理解的中文理工科学习笔记与讲义 |
+| [study-notes](study-notes/SKILL.md) | 编写、续写、整理或润色中文理工科学习笔记与讲义，按知识点选用或结合理论与工程讲法 |
 | [word-write](word-write/SKILL.md) | 将 Markdown 按指定排版格式写入 Word 文档（`.docx`） |
 | [powerpoint-write](powerpoint-write/SKILL.md) | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`），保留原著引文、数据与配图 |
 
@@ -65,7 +65,7 @@ Reuse loaded instructions until they change.
 ```
 
 ```text
-使用 intuitive-study-notes，沿用现有笔记续写下一节，侧重直观理解，重要补充放入 [!TIP]。
+使用 study-notes，沿用现有符号续写 Cache 一节。先跟踪一次读请求，再推导平均访问时间，用算例解释命中率的影响。
 ```
 
 ```text
@@ -92,7 +92,8 @@ Reuse loaded instructions until they change.
     └── documents/<doc_id>/
 ```
 
-各技能自带的内部参考文档（非独立注册技能）：
+以下参考文档由各技能按需加载。
+- `study-notes`：[理论型知识讲解方法](study-notes/references/theory.md)、[工程型知识讲解方法](study-notes/references/engineering.md)
 - `research-coordinator`：[任务目录与共享预算参考](research-coordinator/references/workspace-and-budget.md)、[项目知识库参考](research-coordinator/references/knowledge-base.md)
 - `web-research`：[检索与阅读策略](web-research/references/search.md)、[Edge 浏览与下载](web-research/references/edge.md)、[Edge 启动与配置](web-research/references/launch-edge.md)、[任务浏览器会话](web-research/references/task-sessions.md)
 

@@ -34,7 +34,7 @@ description: 编排多项研究能力、管理共享预算与项目知识库。�
   2. **本地文档** → 仅在缺少可读文本或有效抽取时调 `document-ingest`（单次默认 `immediate`；需长期复用或大文档检索时用 `persistent` 并下发目标目录）；仅需文档问答/核对时调 `document-qa`。
   3. **漏抽图表** → 仅将文档或网页文本抽取遗漏的关键图像连同来源锚点交 `image-analysis` 补充。
   4. **本地与外部对比** → 先确认本地文档表述再核外部证据，保持三类主张可区分；不依赖本地解读的外部检索可并发推进。
-  5. **研究产出转交付物** → 中文理工科学习笔记交给 [intuitive-study-notes](../intuitive-study-notes/SKILL.md)，需要将 Markdown 按指定排版格式写入 Word 文档时，向 [word-write](../word-write/SKILL.md) 提供 Markdown 正文、排版要求或模板及相关资源路径。
+  5. **研究产出转交付物** → 中文理工科学习笔记和讲义交给 [study-notes](../study-notes/SKILL.md)，传递已有材料与教学目标，由该技能选择讲解方法，需要将 Markdown 按指定排版格式写入 Word 文档时，向 [word-write](../word-write/SKILL.md) 提供 Markdown 正文、排版要求或模板及相关资源路径。
   6. **停止条件** → 核心问题获充分支撑、可用能力耗尽或触及任务总预算上限时立即停止，不重置状态绕过上限。
 
 ## 跨来源综合与完成检查

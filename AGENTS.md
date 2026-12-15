@@ -13,7 +13,7 @@
 | 抽取本地文档（PDF、DOCX、表格、演示稿、纯文本等）为文本与结构 | [document-ingest](document-ingest/SKILL.md) |
 | 基于可读文档文本或既有抽取工件作答并核对引文 | [document-qa](document-qa/SKILL.md) |
 | 对独立图像、截图、图表或扫描图执行 OCR 与视觉解读 | [image-analysis](image-analysis/SKILL.md) |
-| 编写、续写或润色直观型中文理工科学习笔记与讲义 | [intuitive-study-notes](intuitive-study-notes/SKILL.md) |
+| 编写、续写、整理或润色中文理工科学习笔记与讲义，按知识点选择或结合理论与工程讲法 | [study-notes](study-notes/SKILL.md) |
 | 将 Markdown 按指定排版格式写入 Word 文档 | [word-write](word-write/SKILL.md) |
 | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`） | [powerpoint-write](powerpoint-write/SKILL.md) |
 | 组合多项研究能力、查项目背景或维护项目知识库 | [research-coordinator](research-coordinator/SKILL.md) |
