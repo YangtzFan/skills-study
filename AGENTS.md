@@ -49,7 +49,8 @@
 ## Git 操作规范
 
 - **默认不提交**：只有用户明确要求提交（commit）当前变更时，才可执行 `git commit` 或其他会创建提交的操作。“修改文件”“更新仓库”或“生成提交信息”均不视为提交授权。未获授权时，将变更保留在工作区。
-- **提交格式**：新建或改写 Git 提交信息时必须遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。标题格式为 `<type>[(scope)][!]: <description>`，范围可选，描述默认使用简洁中文，例如 `fix(parser): 修复空行解析错误`。
+- **提交格式**：新建或改写 Git 提交信息时必须遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)。标题格式为 `<type>[(scope)][!]: <description>`，范围可选，默认使用简洁的英文。
+- **提交审查**：当用户要求 Commit 暂存区时，一般已经将需要 Commit 的改动添加到了暂存区，如果暂存区没有修改，你需要暂停本次操作。Commit 前还需要核对确保所有文档和代码都已经同步，若未同步则需要修改并一同 Commit。
 - **类型与兼容性**：类型使用小写英文。新增功能用 `feat`，修复缺陷用 `fix`，其他变更按语义选择 `docs`、`style`、`refactor`、`perf`、`test`、`build`、`ci`、`chore`、`revert` 等。在兼容规范的前提下优先遵循目标仓库的类型、范围、语言及校验要求。
 - **破坏性变更**：在标题冒号前加 `!` 或使用 `BREAKING CHANGE: ` 脚注，说明不兼容之处，必要时给出迁移方式。
 - **原子提交与验证**：每次提交只包含一个逻辑变更。提交前检查工作区状态与实际待提交差异，排除无关修改，执行适用的验证，确认提交信息与变更一致。
