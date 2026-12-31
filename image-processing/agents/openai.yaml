@@ -1,0 +1,3 @@
+interface:
+  display_name: "图像处理"
+  short_description: "识别文字与解读图表，生成或编辑图片、参考图重绘及绘图模型核查"

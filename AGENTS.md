@@ -12,15 +12,16 @@
 | 网页搜索、阅读、多网页核验、文件下载或授权 Edge 机构访问 | [web-research](web-research/SKILL.md) |
 | 抽取本地文档（PDF、DOCX、表格、演示稿、纯文本等）为文本与结构 | [document-ingest](document-ingest/SKILL.md) |
 | 基于可读文档文本或既有抽取工件作答并核对引文 | [document-qa](document-qa/SKILL.md) |
-| 对独立图像、截图、图表或扫描图执行 OCR 与视觉解读 | [image-analysis](image-analysis/SKILL.md) |
+| 图像 OCR、截图与图表解读、构图建议、生成图片、参考图重绘或编辑、绘图模型可用性与报错核查 | [image-processing](image-processing/SKILL.md) 按交付目标分为 `analyze` 与 `generate` |
 | 编写、续写、整理或润色中文理工科学习笔记与讲义，按知识点选择或结合理论与工程讲法 | [study-notes](study-notes/SKILL.md) |
 | 将 Markdown 按指定排版格式写入 Word 文档 | [word-write](word-write/SKILL.md) |
 | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`） | [powerpoint-write](powerpoint-write/SKILL.md) |
 | 组合多项研究能力、查项目背景或维护项目知识库 | [research-coordinator](research-coordinator/SKILL.md) |
 | 代码/配置/提示词/技能审阅编辑、稳定知识解释、证据充分的追问 | 直接执行，不启动研究流程 |
-| 宿主专用操作（进程管理、技能安装、官方文档、图像生成等） | 对应宿主技能（可用时） |
+| 宿主专用操作（进程管理、技能安装、官方文档等） | 对应宿主技能（可用时） |
 
 - 按请求操作选择入口。已有可读文本时直接复用。公开搜索不授权登录。宿主自带技能保留各自协议，不以通用搜索替代官方文档，不将生成素材当研究证据。
+- 只搜图或下载现成图片走 `web-research`；已有参考图的解读与创作只走 `image-processing`；需先检索来源再读图或重绘时由 `research-coordinator` 编排。用户显式指定宿主技能时仍按显式直达处理。
 
 ## 调度集中与独立执行
 

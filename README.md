@@ -12,12 +12,12 @@
 | [web-research](web-research/SKILL.md) | 网页搜索、阅读与多网页核验，支持授权 Edge 访问、学术库检索与下载 |
 | [document-ingest](document-ingest/SKILL.md) | 抽取本地文档（PDF、DOCX、表格、演示稿等）的文本、结构、锚点与覆盖限制 |
 | [document-qa](document-qa/SKILL.md) | 基于可读文档文本或抽取结果检索作答、核对引文与覆盖度 |
-| [image-analysis](image-analysis/SKILL.md) | 对图像、截图、图表与扫描图执行本地 OCR、宿主视觉或授权中转分析 |
+| [image-processing](image-processing/SKILL.md) | `analyze`：OCR 与视觉解读；`generate`：构图、绘图、编辑及绘图模型核查 |
 | [study-notes](study-notes/SKILL.md) | 编写、续写、整理或润色中文理工科学习笔记与讲义，按知识点选用或结合理论与工程讲法 |
 | [word-write](word-write/SKILL.md) | 将 Markdown 按指定排版格式写入 Word 文档（`.docx`） |
 | [powerpoint-write](powerpoint-write/SKILL.md) | 根据研究报告或课程大纲制作 PowerPoint 演示文稿（`.pptx`），保留原著引文、数据与配图 |
 
-职责切分说明：本地文档格式抽取归 `document-ingest`（扫描 PDF 可用本地 OCR），独立图像文件（PNG/JPEG/截图/图表）的 OCR 与视觉解读统一归 `image-analysis`。
+职责切分说明：本地文档格式抽取归 `document-ingest`（扫描 PDF 可用本地 OCR），独立图像文件（PNG/JPEG/截图/图表）的 OCR 与视觉解读统一归 `image-processing`。
 
 ## 顶层指令与调度分层
 
